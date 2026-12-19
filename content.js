@@ -25,9 +25,9 @@ const SITE = {
     icon: "house",
     title: "Hi, I'm Mihir",
     text: [
-      "I'm a software engineer. Right now I'm using data and AI for civic and anti-poverty work.",
-      "I work on technology and operations at Aapka Mohalla, where my team collects reliable data on public facilities in five Indian cities. I also consult for End Ultrapoverty, a global network of anti-poverty NGOs.",
-      "From 2022 to 2026 I worked on storage systems at Amazon Web Services. Along the way I built AI research tools for a law firm and a real estate firm. I studied computer science at UMass Amherst, with a minor in maths."
+      "I'm a software engineer. Right now I'm using data and AI for civic and socio-economic inclusion work.",
+      "I work on technology and operations at Aapka Mohalla, where my team collects reliable data on public facilities in five Indian cities. I also consult for End Ultrapoverty, a global network of NGOs working on socio-economic inclusion.",
+      "From 2022 to 2026 I was a software engineer at Amazon Web Services, working on its cloud file storage. I owned a recovery system that protects data for over 10,000 customers, from design to global rollout. I also worked on a caching redesign that made storage seven times faster, up to 2 million requests per second, and planned an Amazon FSx launch in over 10 regions."
     ],
     images: ["", "", "", ""]
   },
