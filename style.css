@@ -101,8 +101,8 @@ article p{margin:0}
 .shot.big{max-width:none}
 .w-menu{padding:12px 14px}.menu{gap:9px}.top{min-height:52px;padding-block:5px}
 @media(min-width:821px){.item{min-height:38px;padding-block:5px}}
-.tea{width:96px;background:url(assets/avatar-tea.png) 0 0/1536px 560px no-repeat}
-.walker{position:absolute;left:0;top:0;width:96px;height:80px;visibility:hidden;background:url(assets/avatar-tea.png) 0 -400px/1536px 560px no-repeat;image-rendering:pixelated;transform-origin:0 0;pointer-events:none}
+.tea{width:96px;background:url(assets/avatar-tea.png) 0 0/1536px 640px no-repeat}
+.walker{position:absolute;left:0;top:0;width:96px;height:80px;visibility:hidden;background:url(assets/avatar-tea.png) 0 -400px/1536px 640px no-repeat;image-rendering:pixelated;transform-origin:0 0;pointer-events:none}
 /* music strip above the avatar; grows into the YouTube player, which must be at least 200px each way */
 .col>.w-song{flex:0 0 64px}
 .col>.w-song.playing{flex-basis:206px}
