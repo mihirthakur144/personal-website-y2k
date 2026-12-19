@@ -59,6 +59,18 @@
     shot.append(bar, zoom); return shot;
   }
 
+  /* A paragraph. [words](https://address) inside it becomes a link. */
+  function paragraph(text) {
+    const p = make('p'), link = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+    let from = 0, hit;
+    while ((hit = link.exec(text))) {
+      const a = make('a', '', hit[1]);
+      a.href = hit[2]; a.target = '_blank'; a.rel = 'noopener';
+      p.append(text.slice(from, hit.index), a); from = link.lastIndex;
+    }
+    p.append(text.slice(from)); return p;
+  }
+
   /* Every page in order: home, then each item of each menu. The arrows walk through this list. */
   const pages = [{ section: SITE.home, item: SITE.home }];
   let current = 0;
@@ -73,7 +85,7 @@
 
     const article = make('article'), heading = make('div', 'heading');
     heading.append(icon(section.icon, 64), make('h1', '', item.title));
-    article.append(heading, ...item.text.map((t) => make('p', '', t)));
+    article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []), ...item.text.map(paragraph));
     if (item.link || item.linkText) {
       const p = make('p'), a = make(item.link ? 'a' : 'span', 'link', item.linkText || item.link);
       if (item.link) { a.href = item.link; a.target = '_blank'; a.rel = 'noopener'; }
@@ -108,7 +120,10 @@
     }
     const list = make('ul', 'drop'); list.hidden = true;
     button.insertAdjacentHTML('beforeend', '<svg width="18" height="12" viewBox="0 0 9 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h9v2H8v1H7v1H6v1H5v1H4V5H3V4H2V3H1V2H0Z" fill="currentColor"/></svg>');
-    button.addEventListener('click', () => openMenu(list.hidden ? button : null));
+    button.addEventListener('click', () => {
+      openMenu(list.hidden ? button : null);
+      if (!list.hidden) box.scrollIntoView({ block: 'nearest' });
+    });
     section.items.forEach((item) => {
       const li = make('li'), b = make('button', 'item', item.title), index = pages.length;
       b.type = 'button'; b.addEventListener('click', () => { show(index); button.focus(); });

@@ -7,6 +7,8 @@
     Keep each one well under 100 MB, which is the most GitHub accepts.
   - Put your CV in the "files" folder and set cv to its path.
   - link is a full address starting with https://. Leave "" if there is none yet.
+  - To put a link inside a sentence, write [the words](https://the-address.com).
+  - role is the bold line under the title. Leave it out if you don't need it.
   - Copy a whole { ... }, block to add another project or recommendation.
 */
 const SITE = {
@@ -26,48 +28,93 @@ const SITE = {
     title: "Hi, I'm Mihir",
     text: [
       "I'm a software engineer. Right now I'm using data and AI for civic and socio-economic inclusion work.",
-      "I work on technology and operations at Aapka Mohalla, where my team collects reliable data on public facilities in five Indian cities. I also consult for End Ultrapoverty, a global network of NGOs working on socio-economic inclusion.",
-      "From 2022 to 2026 I was a software engineer at Amazon Web Services, working on its cloud file storage. I owned a recovery system that protects data for over 10,000 customers, from design to global rollout. I also worked on a caching redesign that made storage seven times faster, up to 2 million requests per second, and planned an Amazon FSx launch in over 10 regions."
+      "I work on technology and operations at [Aapka Mohalla](https://aapkamohalla.com), where my team collects reliable data on public facilities in five Indian cities. I also consult for [End Ultrapoverty](https://endultrapoverty.org), a global network of NGOs working on socio-economic inclusion.",
+      "From 2022 to 2026 I was a software engineer at [Amazon Web Services](https://aws.amazon.com), working on its cloud file storage. I owned a recovery system that protects data for over 10,000 customers, from design to global rollout. I also worked on a caching redesign that made storage seven times faster, up to 2 million requests per second, and planned an Amazon FSx launch in over 10 regions."
     ],
     images: ["", "", "", ""]
   },
 
   menu: [
     {
-      label: "Tech",
+      label: "Professional experience",
       icon: "globe",
       items: [
         {
-          title: "[Project 1]",
+          title: "Aapka Mohalla",
+          role: "Technology and operations, August 2026 to now",
           text: [
-            "[Say what you built and who it is for, in one or two sentences.]",
-            "[How it works, what you used, and the part you are proud of.]",
-            "[What went wrong, and what you would do next.]"
+            "I work with three data engineers to collect reliable data on public facilities in Delhi, Hyderabad, Mumbai, Bangalore and Ahmedabad.",
+            "I designed a web app where residents can browse and locate over 1,000 public facilities in Bangalore, from maternity wards to parks. An AI pipeline I built turns complex civic documents into summaries people can read in the app.",
+            "I also built the pipeline for a central dataset of civic documents, such as ward budgets and work tenders, which The Hindu newspaper has requested. Our social media outreach grew our Instagram from 1,000 to 10,000 followers and brought in over 200 volunteer sign-ups."
           ],
-          link: "",
-          linkText: "[Link to the project]",
+          link: "https://aapkamohalla.com",
+          linkText: "Visit Aapka Mohalla",
           images: ["", "", ""]
         },
         {
-          title: "[Project 2]",
+          title: "End Ultrapoverty",
+          role: "Independent consultant, July 2026 to now",
           text: [
-            "[Say what you built and who it is for, in one or two sentences.]",
-            "[How it works, what you used, and the part you are proud of.]",
-            "[What went wrong, and what you would do next.]"
+            "End Ultrapoverty is a global network of NGOs working on socio-economic inclusion. I advise an AI initiative that organizes lectures, workshops and shared projects among more than 20 member organizations, such as BRAC, IPA and Village Enterprise.",
+            "I led the proposal for an AI-enabled resource library for members and presented it to the leadership.",
+            "I also reviewed research on coaching and socio-economic inclusion to find people using technology in new ways in the field, and shortlisted speakers for the workshops."
           ],
-          link: "",
-          linkText: "[Link to the project]",
+          link: "https://endultrapoverty.org",
+          linkText: "Visit End Ultrapoverty",
           images: ["", "", ""]
         },
         {
-          title: "[Project 3]",
+          title: "Litigation law firm",
+          role: "Independent consultant, January to August 2026",
           text: [
-            "[Say what you built and who it is for, in one or two sentences.]",
-            "[How it works, what you used, and the part you are proud of.]",
-            "[What went wrong, and what you would do next.]"
+            "I built an AI case research system for a boutique litigation firm. It finds and ranks the most relevant material, including case law from CourtListener.",
+            "Each case has its own workspace, tied to the firm's case files. It brings together case summaries, current statutes and case law, meeting notes, and AI help with drafting and document analysis.",
+            "Built with Postgres and pgvector, voyage-law-2 embeddings with reranking, and LangGraph."
           ],
           link: "",
-          linkText: "[Link to the project]",
+          linkText: "",
+          images: ["", "", ""]
+        },
+        {
+          title: "HK Realty",
+          role: "Independent consultant, April to December 2025",
+          text: [
+            "I designed AI search workflows that research property listings across eight county portals in Georgia, USA.",
+            "They help shortlist properties and look up key details, like building permits and the distance to commercial spaces.",
+            "I took the project from pitch to a working system, and it helped the firm find and close 23 deals over the next six months."
+          ],
+          link: "",
+          linkText: "",
+          images: ["", "", ""]
+        },
+        {
+          title: "Amazon Web Services",
+          role: "Software development engineer, September 2022 to April 2026",
+          text: [
+            "On Elastic File System (EFS), I owned a storage recovery mechanism from design to global rollout. It protects the 11-nines durability guarantee for over 10,000 customers. I also implemented a caching redesign that raised read and write speed seven times, to 2 million requests per second.",
+            "I built monitoring across fleets of over 1,000 servers each to catch problems for individual customers early, and designed the observability pipeline for the EFS Kubernetes driver.",
+            "On FSx for OpenZFS, I built secure packet-capture tooling that cut the time to resolve network-layer storage incidents by two-thirds, and planned the release of a new FSx launch across more than 10 regions."
+          ],
+          link: "https://aws.amazon.com/efs/",
+          linkText: "About Amazon EFS",
+          images: ["", "", ""]
+        }
+      ]
+    },
+    {
+      label: "Research",
+      icon: "mouse",
+      items: [
+        {
+          title: "Smart mouse cage",
+          role: "Lab technician, Padilla Lab, UMass Amherst, September 2021 to May 2022",
+          text: [
+            "I built an open-source alternative to the IntelliCage, a commercial cage that tracks how mice behave. It was made for studies of circadian rhythm and postpartum depression. It uses capacitive sensors, Arduinos and Raspberry Pis.",
+            "I tested it against the commercial cage with several batches of mice. Both gave similar readings for the mice's daytime rest and nighttime activity.",
+            "I also added a live status dashboard, so equipment failures don't cost the lab its research data."
+          ],
+          link: "",
+          linkText: "",
           images: ["", "", ""]
         }
       ]

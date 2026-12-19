@@ -9,7 +9,7 @@ Open `index.html` in a browser.
 
 ## Fill it in
 
-Edit `content.js`. It holds your name, home page, projects, music recommendations, links and pictures.
+Edit `content.js`. It holds your name, home page, work experience, research, music recommendations, links and pictures.
 
 - Pictures go in `images/`. They show at 4:3, so wider or taller ones are cropped.
 - Videos (`.mp4`) go in `images/` too. Keep them well under 100 MB, the most GitHub accepts.
