@@ -76,17 +76,22 @@ article p{margin:0}
 .slot{display:grid;place-items:center;width:100%;aspect-ratio:4/3;color:#03061A;font-weight:700}
 .zoom img.slot{display:block;object-fit:cover}
 .shadow{position:absolute;left:0;top:0;width:32px;height:8px;transform-origin:0 0}
-/* text page with an arrow on each side */
-.w-text{display:flex;padding:0;overflow:hidden}
+/* text page with two small arrow buttons floating over its top right corner */
+.w-text{display:flex;position:relative;padding:0;overflow:hidden}
 .page{flex:1 1 auto;min-width:0;overflow:auto;padding:26px 28px 30px;scrollbar-color:#0A3CFF #DDE8F8}
-.arrow{flex:0 0 46px;display:grid;place-items:center;padding:0;cursor:pointer;background:#D6D3CE;border:2px solid;border-color:#FFFFFF #55524D #55524D #FFFFFF;box-shadow:inset -2px -2px 0 #98948C}
+.page .heading{min-height:64px;padding-right:96px}
+.arrow{position:absolute;z-index:1;top:14px;right:24px;width:44px;height:44px;display:grid;place-items:center;padding:0;cursor:pointer;background:#D6D3CE;border:2px solid;border-color:#FFFFFF #55524D #55524D #FFFFFF;box-shadow:inset -2px -2px 0 #98948C,0 0 0 1px #03061A,3px 3px 0 1px rgba(3,6,26,.25)}
+.arrow.back{right:76px}
+.arrow svg{width:15px;height:21px}
 .arrow:hover{background:#E6E3DE}
-.arrow:active{border-color:#55524D #FFFFFF #FFFFFF #55524D;box-shadow:inset 2px 2px 0 #98948C}
+.arrow:active{border-color:#55524D #FFFFFF #FFFFFF #55524D;box-shadow:inset 2px 2px 0 #98948C,0 0 0 1px #03061A}
+.arrow:disabled{cursor:default;background:#D6D3CE;border-color:#FFFFFF #98948C #98948C #FFFFFF;box-shadow:0 0 0 1px #98948C}
+.arrow:disabled path{fill:#98948C}
 .top img{object-fit:contain}
 /* a row of any number of pictures */
 .shots{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto}
 .shot{flex:1 1 0;min-width:130px;max-width:230px}
-@media(max-width:820px){.page{padding:20px 16px 24px}.arrow{flex-basis:44px}.shot{min-width:84px}}
+@media(max-width:820px){.page{padding:20px 16px 24px}.arrow{top:10px;right:14px}.arrow.back{right:66px}.page .heading{min-height:48px;gap:10px!important}.page .heading img{width:44px!important;height:44px!important}.page h1{min-width:0;overflow-wrap:anywhere}.shot{min-width:84px}}
 /* videos */
 .zoom{position:relative}
 .play{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;display:grid;place-items:center;background:#D6D3CE;border:2px solid;border-color:#FFFFFF #55524D #55524D #FFFFFF}

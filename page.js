@@ -67,6 +67,9 @@
     current = (index + pages.length) % pages.length;
     const { section, item } = pages[current];
     shrink(); openMenu(null);
+    /* Nothing to go back to on the first page. Hand keyboard focus on before the button goes gray. */
+    if (current === 0 && document.activeElement === $('prev')) $('next').focus();
+    $('prev').disabled = current === 0;
 
     const article = make('article'), heading = make('div', 'heading');
     heading.append(icon(section.icon, 64), make('h1', '', item.title));
