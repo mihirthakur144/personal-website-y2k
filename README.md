@@ -5,8 +5,7 @@ Plain HTML, CSS and JavaScript, with nothing to install or build.
 
 ## Look at it
 
-Open `index.html` in a browser. The song only plays inside the page when the site is served from a web address, because YouTube blocks pages opened from disk.
-To try it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+Open `index.html` in a browser.
 
 ## Fill it in
 

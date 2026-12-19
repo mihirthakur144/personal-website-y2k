@@ -16,12 +16,9 @@ const SITE = {
   // "tea" sits reading with tea and music. "walking" is the first avatar, who wanders around.
   avatar: "tea",
 
-  // Song in the player above the avatar: any YouTube link. Set song to null for no player.
-  song: {
-    title: "ザ・ワード II",
-    artist: "Shigeo Sekito",
-    youtube: "https://www.youtube.com/watch?v=yeCcPhEdwws"
-  },
+  // Music player above the avatar, off for now. To turn it on, use
+  // { title: "Song", artist: "Artist", youtube: "https://www.youtube.com/watch?v=..." }
+  song: null,
 
   home: {
     label: "Home",
