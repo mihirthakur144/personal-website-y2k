@@ -49,7 +49,7 @@ class WalkingAvatar {
   tick() {
     const a = this.a; a.t++;
     if (a.pokes && ++a.calm > 90) { a.pokes = 0; a.calm = 0; }
-    if (a.mode === 'puff') { if (a.t > 12) { a.mode = 'gone'; a.until = Date.now() + 30000 + Math.random() * 30000; } this.draw(); return; }
+    if (a.mode === 'puff') { if (a.t > 12) { a.mode = 'gone'; a.until = Date.now() + 10000; } this.draw(); return; }
     if (a.mode === 'gone') {
       if (Date.now() < a.until) return;
       const calm = this.still.matches, side = Math.random() < 0.5 ? -0.25 : 1.25;
