@@ -26,7 +26,7 @@ const SITE = {
     title: "Hi, I'm Mihir",
     text: [
       "I'm a software engineer. Right now I'm using data and AI for civic and anti-poverty work.",
-      "I lead technology and operations at Aapka Mohalla, where my team collects reliable data on public facilities in five Indian cities. I also consult for End Ultrapoverty, a global network of anti-poverty NGOs.",
+      "I work on technology and operations at Aapka Mohalla, where my team collects reliable data on public facilities in five Indian cities. I also consult for End Ultrapoverty, a global network of anti-poverty NGOs.",
       "From 2022 to 2026 I worked on storage systems at Amazon Web Services. Along the way I built AI research tools for a law firm and a real estate firm. I studied computer science at UMass Amherst, with a minor in maths."
     ],
     images: ["", "", "", ""]
