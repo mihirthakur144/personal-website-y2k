@@ -28,7 +28,8 @@ Edit `content.js`. It holds your name, home page, projects, music recommendation
 | `avatar-walking.js` | The first avatar, who walks around. Set `avatar` to `"walking"` in `content.js` to use him |
 | `assets/` | Pixel graphics |
 
-## Put it online
+## Online
 
-It works on any static host. With GitHub Pages: Settings > Pages, deploy from a branch, `main`, root folder.
-Pages on a private repository needs a paid GitHub plan.
+https://mihirthakur144.github.io/personal-website-y2k/
+
+GitHub Pages serves the `main` branch, root folder. Every push to `main` updates the site.
