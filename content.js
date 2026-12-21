@@ -102,7 +102,7 @@ const SITE = {
               ],
               link: "",
               linkText: "",
-              images: [null, { src: "images/property-map.jpg", caption: "Shortlisted properties in Jackson County, Georgia, by daily traffic" }]
+              images: [null, { src: "images/property-map.jpg", caption: "Shortlisted properties in Jackson County, Georgia" }]
             },
           ]
         },
