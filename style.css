@@ -63,6 +63,7 @@ article{display:flex;flex-direction:column;gap:13px;max-width:760px}
 article p{margin:0}
 .heading{display:flex;align-items:center;gap:14px;min-height:48px;padding-right:84px}
 .heading img{width:44px;height:44px;image-rendering:pixelated}
+.fmark{display:flex}.fmark svg{width:44px;height:44px}
 .page h1{margin:0;font:400 26px/1.15 Silkscreen,monospace;min-width:0;overflow-wrap:anywhere}
 .role{font-weight:700}
 .link{font-weight:700;text-decoration:underline}
