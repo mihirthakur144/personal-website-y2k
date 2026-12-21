@@ -193,9 +193,7 @@ const SITE = {
           title: "Desi",
           text: [
             "[Char dham bhajan 2026](https://open.spotify.com/playlist/4phz51o75rqu4rwkzsW9yF), 12 songs",
-            "[Punjabi/Haryanvi 2025](https://open.spotify.com/playlist/5qNPR7e7QOCAynwbgXNU9z), 12 songs",
             "[Indore-Dewas bus ride 2025](https://open.spotify.com/playlist/1lkOczcVMwR5ddW8TEi7Ws), 10 songs",
-            "[Hindi 2024](https://open.spotify.com/playlist/4HUcLCOFhWbAgbq2bmfbkb), 15 songs",
             "[Hindi 2023](https://open.spotify.com/playlist/0YmxYBScZQBljqGBL4JSXY), 20 songs",
             "[Oldie Hindi 2022](https://open.spotify.com/playlist/6tubyXn7KxCVBTki8MI5ZW), 48 songs",
             "[Lokgeet](https://open.spotify.com/playlist/4sM0SRvATfr1hbIdTyJTU0), 18 songs",
