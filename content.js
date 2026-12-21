@@ -10,6 +10,7 @@
   - link is a full address starting with https://. Leave "" if there is none yet.
   - To put a link inside a sentence, write [the words](https://the-address.com).
   - logo is a picture shown beside the title instead of the menu icon. Leave it out to use the icon.
+  - moreLinks adds more links beside the main one: [["Words", "https://..."], ...].
   - role is the bold line under the title. Leave it out if you don't need it.
   - { group: "Name", items: [ ... ] } puts several projects under their own heading in the menu.
   - Copy a whole { ... }, block to add another project or recommendation.
@@ -53,6 +54,7 @@ const SITE = {
           ],
           link: "https://aapkamohalla.com",
           linkText: "Visit Aapka Mohalla",
+          moreLinks: [["Instagram", "https://www.instagram.com/aapka.mohalla/"]],
           images: []
         },
         {

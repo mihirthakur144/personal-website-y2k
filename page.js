@@ -97,7 +97,13 @@
     if (item.link || item.linkText) {
       const p = make('p'), a = make(item.link ? 'a' : 'span', 'link', item.linkText || item.link);
       if (item.link) { a.href = item.link; a.target = '_blank'; a.rel = 'noopener'; }
-      p.append(a); article.append(p);
+      p.append(a);
+      (item.moreLinks || []).forEach(([words, url]) => {
+        const more = make('a', 'link', words);
+        more.href = url; more.target = '_blank'; more.rel = 'noopener';
+        p.append(' \u00b7 ', more);
+      });
+      article.append(p);
     }
     $('article').replaceChildren(article); $('text').scrollTop = 0;
     $('where').textContent = current === 0 ? SITE.home.label : section.label + ' \u2014 ' + pages[current].path + item.title;
