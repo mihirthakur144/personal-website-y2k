@@ -72,6 +72,50 @@
     p.append(text.slice(from)); return p;
   }
 
+  /* Music recs: a "My Music" style folder. Each playlist is a CD; the blue task panel on the left acts on the one picked. */
+  function folder(item, section) {
+    const box = make('div', 'folder'), tasks = make('aside', 'tasks'), files = make('div', 'files');
+    files.setAttribute('role', 'listbox'); files.setAttribute('aria-label', item.title + ' playlists');
+    const panel = (name) => { const p = make('section', 'tpanel'), body = make('div', 'tbody'); p.append(make('h3', '', name), body); tasks.append(p); return body; };
+    const doTasks = panel('Music tasks'), details = panel('Details'), places = panel('Other places');
+    const open = make('a', 'task', 'Open in Spotify');
+    open.target = '_blank'; open.rel = 'noopener';
+    doTasks.append(open);
+    const all = make('p', 'tdim', item.playlists.length + ' playlists'); doTasks.append(all);
+    section.items.filter((other) => other !== item).forEach((other) => {
+      const go = make('button', 'task', other.title); go.type = 'button';
+      go.addEventListener('click', () => show(pages.findIndex((p) => p.item === other)));
+      places.append(go);
+    });
+    const url = (id) => 'https://open.spotify.com/playlist/' + id;
+    const tiles = item.playlists.map(([name, id, songs], i) => {
+      const tile = make('button', 'cd'), disc = make('img'), label = make('span', '', name);
+      tile.type = 'button'; tile.setAttribute('role', 'option'); tile.title = 'Double-click to open in Spotify';
+      disc.src = 'assets/disc-still.png'; disc.alt = ''; disc.width = disc.height = 48;
+      tile.append(disc, label);
+      tile.addEventListener('click', () => pick(i));
+      tile.addEventListener('dblclick', () => window.open(url(id), '_blank', 'noopener'));
+      tile.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (e.key === 'Enter') window.open(url(id), '_blank', 'noopener');
+        else if (step) { e.preventDefault(); pick((i + step + tiles.length) % tiles.length, true); }
+      });
+      files.append(tile); return tile;
+    });
+    function pick(i, focus) {
+      const [name, id, songs] = item.playlists[i];
+      tiles.forEach((t, k) => {
+        t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1;
+        t.querySelector('img').src = 'assets/disc' + (k === i && !calm.matches ? '.gif' : '-still.png');
+      });
+      if (focus) tiles[i].focus();
+      open.href = url(id); open.setAttribute('aria-label', 'Open ' + name + ' in Spotify');
+      details.replaceChildren(make('b', '', name), make('p', '', 'Spotify playlist'), make('p', '', 'Genre: ' + item.title), make('p', '', songs + ' songs'));
+    }
+    pick(0);
+    box.append(tasks, files); return box;
+  }
+
   /* Every page in order: home, then each item of each shown section. The arrows walk through this list. */
   const sections = [SITE.home, ...SITE.menu.filter((m) => !m.hidden && !m.inBar)];
   const pages = [{ section: SITE.home, item: SITE.home }];
@@ -91,6 +135,7 @@
     heading.append(mark, make('h1', '', item.title));
     /* Pictures sit between the paragraphs: paragraph 1, picture 1, paragraph 2, picture 2, and any left over at the end. */
     article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []));
+    if (item.playlists) article.append(folder(item, section));
     /* Each entry: null for none, one picture, or a list of pictures shown side by side.
        A picture is a path, or { src, caption } for an italic caption underneath. */
     const groups = item.images.map((e) => (e === null ? null : Array.isArray(e) ? e : [e]));

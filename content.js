@@ -157,48 +157,56 @@ const SITE = {
       items: [
         {
           title: "International",
-          text: [
-            "[Highlife 2025](https://open.spotify.com/playlist/2t3MafGnwgWHF1V5G9MIAt), 20 songs",
-            "[Chutney/Soca 2025](https://open.spotify.com/playlist/3rt7SCxqUe7N4AaJebFQC6), 20 songs",
-            "[Sa’idi 2025](https://open.spotify.com/playlist/6eyqwHvWpKCHTiIGRO8ys3), 15 songs",
-            "[Bossa Nova](https://open.spotify.com/playlist/1mZNVlH5QUXGTGAvnBtCDx), 15 songs",
-            "[Mali Blues](https://open.spotify.com/playlist/6sjiIyRdIMh13gbgHaTQuJ), 8 songs",
-            "[Punta (Honduras)](https://open.spotify.com/playlist/31Si8jNJfXPhaO76f52vSC), 8 songs"
+          // Each playlist: [name, Spotify playlist id, number of songs]. It shows as a CD in a folder.
+          playlists: [
+            ["Highlife 2025", "2t3MafGnwgWHF1V5G9MIAt", 20],
+            ["Chutney/Soca 2025", "3rt7SCxqUe7N4AaJebFQC6", 20],
+            ["Sa’idi 2025", "6eyqwHvWpKCHTiIGRO8ys3", 15],
+            ["Bossa Nova", "1mZNVlH5QUXGTGAvnBtCDx", 15],
+            ["Mali Blues", "6sjiIyRdIMh13gbgHaTQuJ", 8],
+            ["Punta (Honduras)", "31Si8jNJfXPhaO76f52vSC", 8]
           ],
+          text: [],
           images: []
         },
         {
           title: "Jazz and blues",
-          text: [
-            "[Winter of 2026 (Jazz)](https://open.spotify.com/playlist/7apINAO0Te04W9hCBscCwP), 25 songs",
-            "[Baby Blues 2025](https://open.spotify.com/playlist/54IBCbuVebNhMnQpg5G5Ar), 22 songs",
-            "[jazz jams 2024](https://open.spotify.com/playlist/1nLzXxwNPiyIMlv7BwKkmh), 14 songs",
-            "[Blues 2023](https://open.spotify.com/playlist/4oCw9XUcVg1uqAD5Hkvc8b), 33 songs",
-            "[Jazziz 2023](https://open.spotify.com/playlist/3gue8mHiv2XrVXuHZyebmS), 12 songs",
-            "[Bow Bridge in central park (jazz)](https://open.spotify.com/playlist/4K6idbB7kzyI0OlYDajb0C), 16 songs"
+          // Each playlist: [name, Spotify playlist id, number of songs]. It shows as a CD in a folder.
+          playlists: [
+            ["Winter of 2026 (Jazz)", "7apINAO0Te04W9hCBscCwP", 25],
+            ["Baby Blues 2025", "54IBCbuVebNhMnQpg5G5Ar", 22],
+            ["jazz jams 2024", "1nLzXxwNPiyIMlv7BwKkmh", 14],
+            ["Blues 2023", "4oCw9XUcVg1uqAD5Hkvc8b", 33],
+            ["Jazziz 2023", "3gue8mHiv2XrVXuHZyebmS", 12],
+            ["Bow Bridge in central park (jazz)", "4K6idbB7kzyI0OlYDajb0C", 16]
           ],
+          text: [],
           images: []
         },
         {
           title: "Hip hop",
-          text: [
-            "[Hip hop 2026](https://open.spotify.com/playlist/1CJ5Kf4G42h6PxFkhWjfQm), 36 songs",
-            "[Rap 2025](https://open.spotify.com/playlist/6GNDkW3JKjrdLdxQeSzOoZ), 35 songs",
-            "[Rip Rap 2024](https://open.spotify.com/playlist/1hZ2aYzlPuP7F6KaICkILV), 54 songs",
-            "[NYC Rap](https://open.spotify.com/playlist/66IKkE72hmRpYlxsBNMEjf), 17 songs"
+          // Each playlist: [name, Spotify playlist id, number of songs]. It shows as a CD in a folder.
+          playlists: [
+            ["Hip hop 2026", "1CJ5Kf4G42h6PxFkhWjfQm", 36],
+            ["Rap 2025", "6GNDkW3JKjrdLdxQeSzOoZ", 35],
+            ["Rip Rap 2024", "1hZ2aYzlPuP7F6KaICkILV", 54],
+            ["NYC Rap", "66IKkE72hmRpYlxsBNMEjf", 17]
           ],
+          text: [],
           images: []
         },
         {
           title: "Desi",
-          text: [
-            "[Char dham bhajan 2026](https://open.spotify.com/playlist/4phz51o75rqu4rwkzsW9yF), 12 songs",
-            "[Indore-Dewas bus ride 2025](https://open.spotify.com/playlist/1lkOczcVMwR5ddW8TEi7Ws), 10 songs",
-            "[Hindi 2023](https://open.spotify.com/playlist/0YmxYBScZQBljqGBL4JSXY), 20 songs",
-            "[Oldie Hindi 2022](https://open.spotify.com/playlist/6tubyXn7KxCVBTki8MI5ZW), 48 songs",
-            "[Lokgeet](https://open.spotify.com/playlist/4sM0SRvATfr1hbIdTyJTU0), 18 songs",
-            "[Bhajan](https://open.spotify.com/playlist/0P1Q4YDmcDKfNoXaIXFTUM), 14 songs"
+          // Each playlist: [name, Spotify playlist id, number of songs]. It shows as a CD in a folder.
+          playlists: [
+            ["Char dham bhajan 2026", "4phz51o75rqu4rwkzsW9yF", 12],
+            ["Indore-Dewas bus ride 2025", "1lkOczcVMwR5ddW8TEi7Ws", 10],
+            ["Hindi 2023", "0YmxYBScZQBljqGBL4JSXY", 20],
+            ["Oldie Hindi 2022", "6tubyXn7KxCVBTki8MI5ZW", 48],
+            ["Lokgeet", "4sM0SRvATfr1hbIdTyJTU0", 18],
+            ["Bhajan", "0P1Q4YDmcDKfNoXaIXFTUM", 14]
           ],
+          text: [],
           images: []
         }
       ]
