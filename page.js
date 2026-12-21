@@ -60,11 +60,12 @@
 
   /* A paragraph. [words](https://address) inside it becomes a link. */
   function paragraph(text) {
-    const p = make('p'), link = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+    const p = make('p'), link = /\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g;
     let from = 0, hit;
     while ((hit = link.exec(text))) {
       const a = make('a', '', hit[1]);
-      a.href = hit[2]; a.target = '_blank'; a.rel = 'noopener';
+      a.href = hit[2];
+      if (!hit[2].startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
       p.append(text.slice(from, hit.index), a); from = link.lastIndex;
     }
     p.append(text.slice(from)); return p;

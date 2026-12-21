@@ -33,9 +33,10 @@ const SITE = {
     text: [
       "I'm a software engineer working where technology meets social impact.",
       "I work on technology and operations at [Aapka Mohalla](https://aapkamohalla.com), where we're creating a unified civic dataset for Indian cities and combining it with in-person engagement to address local issues. I also consult for [End Ultrapoverty](https://endultrapoverty.org), a global network of NGOs working on socio-economic inclusion.",
-      "From 2022 to 2026 I was a software engineer at [Amazon Web Services](https://aws.amazon.com), working on its cloud file storage. There I worked on everything from the lowest layers of the storage system to issues customers faced directly, which taught me to balance performance with what customers actually need."
+      "From 2022 to 2026 I was a software engineer at [Amazon Web Services](https://aws.amazon.com), working on its cloud file storage. There I worked on everything from the lowest layers of the storage system to issues customers faced directly, which taught me to balance performance with what customers actually need.",
+      "You can reach me at [thakurmihir14@gmail.com](mailto:thakurmihir14@gmail.com) or [mihirthakur@aapkamohalla.com](mailto:mihirthakur@aapkamohalla.com)."
     ],
-    images: [null, null, null, "images/mihir-waterfall.jpg"]
+    images: [null, null, "images/mihir-waterfall.jpg"]
   },
 
   menu: [
