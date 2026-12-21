@@ -73,7 +73,7 @@ const SITE = {
               text: [
                 "End Ultrapoverty is a global network of NGOs working to end ultra-poverty and advance socio-economic inclusion through a combination of coaching and microfinance. Its goal is to strengthen collaboration across the network by sharing knowledge and creating working groups that tackle common problems.",
                 "I advise an AI initiative that organizes lectures, workshops and shared projects among more than 20 member organizations, such as BRAC, IPA and Village Enterprise. I led the proposal for an AI-enabled resource library for members and presented it to the leadership.",
-                "I also reviewed research on coaching and socio-economic inclusion to find people using technology in new ways in the field, and shortlisted speakers for the workshops."
+                "To get to know the coaching ecosystem, I reviewed research and case studies on coaching and socio-economic inclusion to find people using AI and other tools in new ways in the field, and shortlisted speakers for the workshops."
               ],
               link: "https://endultrapoverty.org",
               linkText: "Visit End Ultrapoverty",
