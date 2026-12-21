@@ -27,10 +27,10 @@
     enlarged = null; $('shade').hidden = true;
   }
 
-  function picture(src, i, item) {
+  function picture(src, i, total, item) {
     const isVideo = /\.(mp4|webm|mov)$/i.test(src), label = (isVideo ? 'video ' : 'picture ') + (i + 1);
     const shot = make('div', 'shot'), bar = make('div', 'bar vbar'), zoom = make('button', 'zoom');
-    bar.append(make('span', '', (i + 1) + ' of ' + item.images.length), make('small', '', 'Click to close'));
+    bar.append(make('span', '', (i + 1) + ' of ' + total), make('small', '', 'Click to close'));
     bar.addEventListener('click', shrink);
     zoom.type = 'button'; zoom.setAttribute('aria-label', 'Enlarge ' + label);
     const slot = make(isVideo ? 'video' : src ? 'img' : 'span', 'slot', src ? undefined : 'Image ' + (i + 1));
@@ -87,9 +87,11 @@
     heading.append(icon(section.icon, 44), make('h1', '', item.title));
     /* Pictures sit between the paragraphs: paragraph 1, picture 1, paragraph 2, picture 2, and any left over at the end. */
     article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []));
-    const shots = item.images.map((src, i) => picture(src, i, item));
+    const real = item.images.filter((src) => src !== null);
+    let n = 0;
+    const shots = item.images.map((src) => (src === null ? null : picture(src, n++, real.length, item)));
     item.text.forEach((t, i) => { article.append(paragraph(t)); if (shots[i]) article.append(shots[i]); });
-    article.append(...shots.slice(item.text.length));
+    article.append(...shots.slice(item.text.length).filter(Boolean));
     if (item.link || item.linkText) {
       const p = make('p'), a = make(item.link ? 'a' : 'span', 'link', item.linkText || item.link);
       if (item.link) { a.href = item.link; a.target = '_blank'; a.rel = 'noopener'; }

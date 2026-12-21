@@ -2,7 +2,8 @@
   Everything you need to fill in is in this file.
 
   - Put pictures in the "images" folder and list them, for example "images/app-1.jpg".
-    Leave "" to keep a placeholder box.
+  - Picture 1 goes after paragraph 1, picture 2 after paragraph 2, and so on. Write null for no picture
+    after that paragraph. Pictures past the last paragraph go at the end.
   - Videos work too: put an .mp4 in "images" and list it the same way.
     Keep each one well under 100 MB, which is the most GitHub accepts.
   - Put your CV in the "files" folder and set cv to its path.
@@ -32,7 +33,7 @@ const SITE = {
       "I work on technology and operations at [Aapka Mohalla](https://aapkamohalla.com), where we're creating a unified city-level civic dataset for Indian cities and combining it with in-person engagement to address local issues. I also consult for [End Ultrapoverty](https://endultrapoverty.org), a global network of NGOs working on socio-economic inclusion.",
       "From 2022 to 2026 I was a software engineer at [Amazon Web Services](https://aws.amazon.com), working on its cloud file storage. There I worked on everything from the lowest layers of the storage system to issues customers faced directly, which taught me to balance performance with what customers actually need."
     ],
-    images: ["", "", "", ""]
+    images: [null, null, null, "images/mihir-waterfall.jpg"]
   },
 
   menu: [
@@ -50,7 +51,7 @@ const SITE = {
           ],
           link: "https://aapkamohalla.com",
           linkText: "Visit Aapka Mohalla",
-          images: ["", "", ""]
+          images: []
         },
         {
           group: "Independent contractor",
@@ -65,7 +66,7 @@ const SITE = {
               ],
               link: "https://endultrapoverty.org",
               linkText: "Visit End Ultrapoverty",
-              images: ["", "", ""]
+              images: []
             },
             {
               title: "Litigation law firm",
@@ -77,7 +78,7 @@ const SITE = {
               ],
               link: "",
               linkText: "",
-              images: ["", "", ""]
+              images: []
             },
             {
               title: "HK Realty",
@@ -89,7 +90,7 @@ const SITE = {
               ],
               link: "",
               linkText: "",
-              images: ["", "", ""]
+              images: []
             },
           ]
         },
@@ -103,7 +104,7 @@ const SITE = {
           ],
           link: "https://aws.amazon.com/efs/",
           linkText: "About Amazon EFS",
-          images: ["", "", ""]
+          images: []
         }
       ]
     },
@@ -121,7 +122,7 @@ const SITE = {
           ],
           link: "",
           linkText: "",
-          images: ["", "", ""]
+          images: []
         }
       ]
     },
@@ -141,7 +142,7 @@ const SITE = {
           ],
           link: "",
           linkText: "[Link to listen]",
-          images: ["", "", ""]
+          images: []
         },
         {
           title: "[Album or song 2]",
@@ -152,7 +153,7 @@ const SITE = {
           ],
           link: "",
           linkText: "[Link to listen]",
-          images: ["", "", ""]
+          images: []
         },
         {
           title: "[Album or song 3]",
@@ -163,7 +164,7 @@ const SITE = {
           ],
           link: "",
           linkText: "[Link to listen]",
-          images: ["", "", ""]
+          images: []
         }
       ]
     }
