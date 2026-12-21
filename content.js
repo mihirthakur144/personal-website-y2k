@@ -122,6 +122,8 @@ const SITE = {
     {
       label: "Music recs",
       icon: "disc",
+      // Hidden for now. Delete this line to show Music recs in the menu again.
+      hidden: true,
       items: [
         {
           title: "[Album or song 1]",

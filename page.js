@@ -9,7 +9,6 @@
   };
   const tints = ['#C9DBFF', '#FFD9B8', '#D5D0F5'];
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const menuButtons = [];
   let enlarged = null;
 
   function icon(name, size) {
@@ -71,65 +70,63 @@
     p.append(text.slice(from)); return p;
   }
 
-  /* Every page in order: home, then each item of each menu. The arrows walk through this list. */
+  /* Every page in order: home, then each item of each shown section. The arrows walk through this list. */
+  const sections = [SITE.home, ...SITE.menu.filter((m) => !m.hidden)];
   const pages = [{ section: SITE.home, item: SITE.home }];
   let current = 0;
 
   function show(index) {
     current = (index + pages.length) % pages.length;
     const { section, item } = pages[current];
-    shrink(); openMenu(null);
+    shrink();
     /* Nothing to go back to on the first page. Hand keyboard focus on before the button goes gray. */
     if (current === 0 && document.activeElement === $('prev')) $('next').focus();
     $('prev').disabled = current === 0;
 
     const article = make('article'), heading = make('div', 'heading');
-    heading.append(icon(section.icon, 64), make('h1', '', item.title));
+    heading.append(icon(section.icon, 44), make('h1', '', item.title));
     article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []), ...item.text.map(paragraph));
     if (item.link || item.linkText) {
       const p = make('p'), a = make(item.link ? 'a' : 'span', 'link', item.linkText || item.link);
       if (item.link) { a.href = item.link; a.target = '_blank'; a.rel = 'noopener'; }
       p.append(a); article.append(p);
     }
-    $('text').replaceChildren(article); $('text').scrollTop = 0;
-
+    $('article').replaceChildren(article); $('text').scrollTop = 0;
     $('pictures').replaceChildren(...item.images.map((src, i) => picture(src, i, item)));
-  }
+    $('pictures').hidden = !item.images.length;
+    $('where').textContent = current === 0 ? SITE.name : section.label + ' \u2014 ' + item.title;
 
-  /* Opens one list and closes the others. With nothing open, the current section is the dark blue one. */
-  function openMenu(which) {
-    menuButtons.forEach(({ button, list, section }) => {
-      const open = !!list && button === which;
-      if (list) { list.hidden = !open; button.setAttribute('aria-expanded', open); }
-      button.classList.toggle('open', which ? open : section === pages[current].section);
-    });
     pages.forEach((page, i) => {
-      if (!page.button) return;
-      page.button.classList.toggle('on', i === current);
-      if (i === current) page.button.setAttribute('aria-current', 'page'); else page.button.removeAttribute('aria-current');
+      page.row.classList.toggle('on', i === current);
+      if (i === current) page.row.setAttribute('aria-current', 'page'); else page.row.removeAttribute('aria-current');
     });
   }
 
-  [SITE.home, ...SITE.menu].forEach((section) => {
-    const box = make('div'), button = make('button', 'top');
-    button.type = 'button'; button.append(icon(section.icon, 40), make('span', '', section.label));
-    box.append(button); $('menu').append(box);
+  /* The menu is a tree that starts fully open. The minus box folds a section away, the plus opens it again. */
+  const signs = { open: '<svg width="7" height="7" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h7v1H0Z" fill="#03061A"/></svg>',
+    shut: '<svg width="7" height="7" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v3h3v1H4v3H3V4H0V3h3Z" fill="#03061A"/></svg>' };
+  sections.forEach((section) => {
+    const li = make('li'), row = make('button', 'row head');
+    row.type = 'button'; $('menu').append(li); li.append(row);
     if (!section.items) {
-      button.addEventListener('click', () => show(0));
-      menuButtons.push({ button, section }); return;
+      row.append(icon(section.icon, 22), make('span', '', section.label));
+      row.addEventListener('click', () => show(0));
+      pages[0].row = row; return;
     }
-    const list = make('ul', 'drop'); list.hidden = true;
-    button.insertAdjacentHTML('beforeend', '<svg width="18" height="12" viewBox="0 0 9 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h9v2H8v1H7v1H6v1H5v1H4V5H3V4H2V3H1V2H0Z" fill="currentColor"/></svg>');
-    button.addEventListener('click', () => {
-      openMenu(list.hidden ? button : null);
-      if (!list.hidden) box.scrollIntoView({ block: 'nearest' });
+    const sign = make('span', 'sign'), list = make('ul');
+    sign.innerHTML = signs.open; row.setAttribute('aria-expanded', 'true');
+    row.append(sign, icon(section.icon, 22), make('span', '', section.label));
+    row.addEventListener('click', () => {
+      list.hidden = !list.hidden;
+      sign.innerHTML = list.hidden ? signs.shut : signs.open;
+      row.setAttribute('aria-expanded', !list.hidden);
     });
     section.items.forEach((item) => {
-      const li = make('li'), b = make('button', 'item', item.title), index = pages.length;
-      b.type = 'button'; b.addEventListener('click', () => { show(index); button.focus(); });
-      pages.push({ section, item, button: b }); li.append(b); list.append(li);
+      const it = make('li'), b = make('button', 'row', item.title), index = pages.length;
+      b.type = 'button'; b.addEventListener('click', () => show(index));
+      pages.push({ section, item, row: b }); it.append(b); list.append(it);
     });
-    box.append(list); menuButtons.push({ button, list, section });
+    li.append(list);
   });
 
   /* One click swaps the strip for YouTube's own player, looping. It stays put while you change pages.
@@ -161,7 +158,7 @@
   $('name').textContent = SITE.name;
   if (!SITE.name.startsWith('[')) document.title = SITE.name;
   $('shade').addEventListener('click', shrink);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (enlarged) shrink(); else openMenu(null); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && enlarged) shrink(); });
   $('prev').addEventListener('click', () => show(current - 1));
   $('next').addEventListener('click', () => show(current + 1));
   show(0);
