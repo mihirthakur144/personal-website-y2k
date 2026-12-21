@@ -48,8 +48,9 @@ class WalkingAvatar {
   }
   tick() {
     const a = this.a; a.t++;
-    if (a.pokes && ++a.calm > 90) { a.pokes = 0; a.calm = 0; }
-    if (a.mode === 'puff') { if (a.t > 12) { a.mode = 'gone'; a.until = Date.now() + 10000; } this.draw(); return; }
+    /* Clicks count up until he has been left alone for 15 seconds (ticks are 90 ms). */
+    if (a.pokes && a.pokes < 8 && ++a.calm > 167) { a.pokes = 0; a.calm = 0; }
+    if (a.mode === 'puff') { if (a.t > 12) { a.mode = 'gone'; a.until = Date.now() + 15000; } this.draw(); return; }
     if (a.mode === 'gone') {
       if (Date.now() < a.until) return;
       const calm = this.still.matches, side = Math.random() < 0.5 ? -0.25 : 1.25;
@@ -77,7 +78,8 @@ class WalkingAvatar {
     this.hush = setTimeout(() => { this.say.hidden = true; this.window.classList.remove('shake'); }, ms || 2400);
   }
   poke() {
-    const a = this.a; if (a.mode === 'puff' || a.mode === 'gone') return;
+    /* After "That is it. I am out!" no click counts until he has walked back in. */
+    const a = this.a; if (a.mode === 'puff' || a.mode === 'gone' || a.pokes >= 8) return;
     a.pokes++; a.calm = 0; a.t = 0; a.dir = 0;
     const n = a.pokes;
     if (n <= 3) { a.mode = 'wave'; this.speak(['Hi!', 'Hi again!', 'Yes, hello.'][n - 1]); }
