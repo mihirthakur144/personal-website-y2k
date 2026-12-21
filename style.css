@@ -154,3 +154,4 @@ article .shot:has(img.slot){width:fit-content;max-width:100%}
 .shotrow .shot{margin:6px 0}
 .caption{width:0;min-width:100%;margin:8px 0 0;font-style:italic;font-size:14px;opacity:.8}
 .big .caption{display:none}
+.note{font-style:italic;font-size:14px;opacity:.8}

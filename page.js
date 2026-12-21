@@ -119,6 +119,7 @@
       });
       article.append(p);
     }
+    if (item.note) article.append(make('p', 'note', item.note));
     $('article').replaceChildren(article); $('text').scrollTop = 0;
     $('where').textContent = current === 0 ? SITE.home.label : section.label + ' \u2014 ' + pages[current].path + item.title;
 

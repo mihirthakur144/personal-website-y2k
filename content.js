@@ -12,6 +12,7 @@
   - To put a link inside a sentence, write [the words](https://the-address.com).
   - logo is a picture shown beside the title instead of the menu icon. Leave it out to use the icon.
   - moreLinks adds more links beside the main one: [["Words", "https://..."], ...].
+  - note is a short line in italics at the very bottom of the page.
   - role is the bold line under the title. Leave it out if you don't need it.
   - { group: "Name", items: [ ... ] } puts several projects under their own heading in the menu.
   - Copy a whole { ... }, block to add another project or recommendation.
@@ -83,10 +84,10 @@ const SITE = {
               title: "Litigation law firm",
               role: "Independent consultant, January to August 2026",
               text: [
-                "A boutique litigation firm brought me in as a consultant to help its lawyers with research. It started as the idea of a simple AI assistant, and I helped shape it into something bigger: a research system built around each case.",
-                "Every case now has its own workspace, tied to the firm's case files, where lawyers find case summaries, current statutes and case law, meeting notes, and AI help with drafting and reviewing documents. Behind it, a retrieval (RAG) tool searches the firm's own files and public case law from CourtListener, and brings the most relevant material to the top.",
-                "Built with Postgres and pgvector, voyage-law-2 embeddings with reranking, and LangGraph."
+                "I helped a boutique litigation firm shape its idea for an AI assistant into a research tool built around each of its cases.",
+                "Every case had its own workspace, bringing together the firm's case files, current statutes and case law, meeting notes, and AI tools for drafting and reviewing documents. Behind the scenes, a retrieval tool searched the firm's own files and public case law from CourtListener, and brought the most relevant material to the top."
               ],
+              note: "I can't name the firm because of my contract.",
               link: "",
               linkText: "",
               images: []
