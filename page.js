@@ -71,7 +71,7 @@
   }
 
   /* Every page in order: home, then each item of each shown section. The arrows walk through this list. */
-  const sections = [SITE.home, ...SITE.menu.filter((m) => !m.hidden)];
+  const sections = [SITE.home, ...SITE.menu.filter((m) => !m.hidden && !m.inBar)];
   const pages = [{ section: SITE.home, item: SITE.home }];
   let current = 0;
 
@@ -96,7 +96,9 @@
     $('pictures').hidden = !item.images.length;
     $('where').textContent = current === 0 ? SITE.name : section.label + ' \u2014 ' + pages[current].path + item.title;
 
+    document.querySelectorAll('.bb[data-section]').forEach((b) => b.classList.toggle('on', b.dataset.section === section.label));
     pages.forEach((page, i) => {
+      if (!page.row) return;
       page.row.classList.toggle('on', i === current);
       if (i === current) page.row.setAttribute('aria-current', 'page'); else page.row.removeAttribute('aria-current');
     });
@@ -169,6 +171,16 @@
     }
     box.append(strip); box.hidden = false;
   }
+
+  /* Sections marked inBar get a button in the top bar. Their pages come after the menu's in the arrows' order. */
+  SITE.menu.filter((m) => m.inBar && !m.hidden).forEach((section) => {
+    const b = make('button', 'cv bb'), first = pages.length;
+    b.type = 'button'; b.dataset.section = section.label;
+    b.append(icon(section.icon, 16), make('span', '', section.label));
+    b.addEventListener('click', () => show(first));
+    section.items.forEach((item) => pages.push({ section, item, path: '' }));
+    $('barButtons').append(b);
+  });
 
   $('name').textContent = SITE.name;
   if (!SITE.name.startsWith('[')) document.title = SITE.name;

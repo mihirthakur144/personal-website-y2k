@@ -13,10 +13,15 @@
 <body>
 <div class="desk" id="window">
   <div class="stars"></div>
+  <header class="topbar">
+    <span class="name" id="name"></span>
+    <span id="barButtons"></span>
+    <button type="button" class="cv bb" id="cv"><svg width="12" height="12" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h3v3h2v1H7v1H6v1H5v1H4V6H3V5H2V4H1V3h2ZM0 7h1v1h7V7h1v2H0Z" fill="#03061A"/></svg>Download CV</button>
+  </header>
   <div class="layout">
     <div class="side">
       <nav class="win w-menu" aria-label="Menu">
-        <header class="title"><span id="name"></span></header>
+        <header class="title"><span>Menu</span></header>
         <div class="pane"><ul class="tree" id="menu"></ul></div>
       </nav>
       <section class="win w-song" id="song" aria-label="Music player" hidden></section>
@@ -34,7 +39,6 @@
     <main class="win w-text">
       <header class="title">
         <span id="where"></span>
-        <button type="button" class="cv" id="cv"><svg width="12" height="12" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h3v3h2v1H7v1H6v1H5v1H4V6H3V5H2V4H1V3h2ZM0 7h1v1h7V7h1v2H0Z" fill="#03061A"/></svg>Download CV</button>
       </header>
       <div class="pane">
         <button type="button" class="arrow back" id="prev" aria-label="Previous page"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v7H4V6H3V5H2V4H1V3h1V2h1V1h1Z" fill="#03061A"/></svg></button>
