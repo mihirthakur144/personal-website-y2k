@@ -30,7 +30,7 @@ const SITE = {
     text: [
       "I'm a software engineer working where technology meets social impact.",
       "I work on technology and operations at [Aapka Mohalla](https://aapkamohalla.com), where we're creating a unified city-level civic dataset for Indian cities and combining it with in-person engagement to address local issues. I also consult for [End Ultrapoverty](https://endultrapoverty.org), a global network of NGOs working on socio-economic inclusion.",
-      "From 2022 to 2026 I was a software engineer at [Amazon Web Services](https://aws.amazon.com), working on its cloud file storage. I owned a recovery system that protects data for over 10,000 customers, from design to global rollout. I also worked on a caching redesign that made storage seven times faster, up to 2 million requests per second, and planned an Amazon FSx launch in over 10 regions."
+      "From 2022 to 2026 I was a software engineer at [Amazon Web Services](https://aws.amazon.com), working on its cloud file storage. There I worked on everything from the lowest layers of the storage system to issues customers faced directly, which taught me to balance performance with what customers actually need."
     ],
     images: ["", "", "", ""]
   },
