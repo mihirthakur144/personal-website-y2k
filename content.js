@@ -134,7 +134,7 @@ const SITE = {
           ],
           link: "",
           linkText: "",
-          images: []
+          images: [null, null, null, [{ src: "images/sensor-test.jpg", caption: "Sensor test, January 2022" }, { src: "images/prototype-cage.jpg", caption: "Prototype cage test, February 2022" }]]
         }
       ]
     },
