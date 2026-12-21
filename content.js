@@ -119,7 +119,7 @@ const SITE = {
           role: "Software development engineer, September 2022 to April 2026",
           text: [
             "In 2022 I joined Amazon Web Services to work on Elastic File System (EFS), the cloud file storage that companies like Apple and Google run on.",
-            "I started out as a low-level C++ engineer. I owned a recovery mechanism that protects customers' data, and worked on a caching redesign that made storage seven times faster. After a year on EFS, I started a reading group to help new hires understand its architecture as a whole.",
+            "I started out as a low-level C++ engineer. I owned a recovery mechanism that protects customers' data, and worked on a caching redesign that made storage seven times faster. After a year on EFS, I started a reading group to help new hires understand EFS architecture as a whole.",
             "Over time, I moved closer to the customer. First I joined the EFS connectivity team, where I helped integrate EFS with different customer setups built on EC2, Kubernetes and more. Later I moved to FSx for OpenZFS, where I helped build a tool for analyzing packet captures that cut the time to solve network issues to a third. By the end of my time at Amazon, I was planning the global release of a new FSx launch across 10 regions."
           ],
           link: "https://aws.amazon.com/efs/",
