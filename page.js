@@ -85,15 +85,17 @@
 
     const article = make('article'), heading = make('div', 'heading');
     heading.append(icon(section.icon, 44), make('h1', '', item.title));
-    article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []), ...item.text.map(paragraph));
+    /* Pictures sit between the paragraphs: paragraph 1, picture 1, paragraph 2, picture 2, and any left over at the end. */
+    article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []));
+    const shots = item.images.map((src, i) => picture(src, i, item));
+    item.text.forEach((t, i) => { article.append(paragraph(t)); if (shots[i]) article.append(shots[i]); });
+    article.append(...shots.slice(item.text.length));
     if (item.link || item.linkText) {
       const p = make('p'), a = make(item.link ? 'a' : 'span', 'link', item.linkText || item.link);
       if (item.link) { a.href = item.link; a.target = '_blank'; a.rel = 'noopener'; }
       p.append(a); article.append(p);
     }
     $('article').replaceChildren(article); $('text').scrollTop = 0;
-    $('pictures').replaceChildren(...item.images.map((src, i) => picture(src, i, item)));
-    $('pictures').hidden = !item.images.length;
     $('where').textContent = current === 0 ? SITE.home.label : section.label + ' \u2014 ' + pages[current].path + item.title;
 
     document.querySelectorAll('.bb[data-section]').forEach((b) => b.classList.toggle('on', b.dataset.section === section.label));
@@ -181,6 +183,19 @@
     section.items.forEach((item) => pages.push({ section, item, path: '' }));
     $('barButtons').append(b);
   });
+
+  /* Light and dark mode. Starts from the visitor's system setting and remembers their choice. */
+  const sun = '<svg width="13" height="13" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v2H6ZM6 11h1v2H6ZM0 6h2v1H0ZM11 6h2v1h-2ZM2 2h1v1H2ZM10 2h1v1h-1ZM2 10h1v1H2ZM10 10h1v1h-1ZM5 3h3v1h1v1h1v3H9v1H8v1H5V9H4V8H3V5h1V4h1Z" fill="#03061A"/></svg>';
+  const moon = '<svg width="13" height="13" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h3v1H6v1H5v2H4v4h1v1h1v1h2v1h3v1h-1v1H5v-1H3v-1H2V9H1V7H0V4h1V2h1V1h3Z" fill="#03061A"/></svg>';
+  let dark;
+  try { dark = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches); }
+  catch (e) { dark = matchMedia('(prefers-color-scheme: dark)').matches; }
+  const setTheme = () => {
+    $('window').classList.toggle('dark', dark);
+    $('theme').innerHTML = (dark ? sun : moon) + '<span>' + (dark ? 'Light mode' : 'Dark mode') + '</span>';
+  };
+  $('theme').addEventListener('click', () => { dark = !dark; setTheme(); try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {} });
+  setTheme();
 
   $('name').textContent = SITE.name;
   if (!SITE.name.startsWith('[')) document.title = SITE.name;
