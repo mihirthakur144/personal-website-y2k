@@ -94,7 +94,7 @@
     $('article').replaceChildren(article); $('text').scrollTop = 0;
     $('pictures').replaceChildren(...item.images.map((src, i) => picture(src, i, item)));
     $('pictures').hidden = !item.images.length;
-    $('where').textContent = current === 0 ? SITE.name : section.label + ' \u2014 ' + pages[current].path + item.title;
+    $('where').textContent = current === 0 ? SITE.home.label : section.label + ' \u2014 ' + pages[current].path + item.title;
 
     document.querySelectorAll('.bb[data-section]').forEach((b) => b.classList.toggle('on', b.dataset.section === section.label));
     pages.forEach((page, i) => {
