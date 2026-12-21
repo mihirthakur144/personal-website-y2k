@@ -110,9 +110,9 @@ const SITE = {
           title: "Amazon Web Services",
           role: "Software development engineer, September 2022 to April 2026",
           text: [
-            "On Elastic File System (EFS), I owned a storage recovery mechanism from design to global rollout. It protects the 11-nines durability guarantee for over 10,000 customers. I also implemented a caching redesign that raised read and write speed seven times, to 2 million requests per second.",
-            "I built monitoring across fleets of over 1,000 servers each to catch problems for individual customers early, and designed the observability pipeline for the EFS Kubernetes driver.",
-            "On FSx for OpenZFS, I built secure packet-capture tooling that cut the time to resolve network-layer storage incidents by two-thirds, and planned the release of a new FSx launch across more than 10 regions."
+            "In 2022 I joined Amazon Web Services to work on Elastic File System (EFS), the cloud file storage that many companies run on.",
+            "My work started deep inside the system. I owned a recovery mechanism that protects customers' data, from its first design to its rollout around the world, and worked on a caching redesign that made storage seven times faster.",
+            "Over time it moved closer to the customer: monitoring that catches problems for individual customers early, and, on FSx for OpenZFS, tools that helped engineers solve network issues in a third of the time. By the end, I was planning the release of a new FSx launch across more than 10 regions."
           ],
           link: "https://aws.amazon.com/efs/",
           linkText: "About Amazon EFS",
@@ -128,9 +128,9 @@ const SITE = {
           title: "Smart mouse cage",
           role: "Lab technician, Padilla Lab, UMass Amherst, September 2021 to May 2022",
           text: [
-            "I built an open-source alternative to the IntelliCage, a commercial cage that tracks how mice behave. It was made for studies of circadian rhythm and postpartum depression. It uses capacitive sensors, Arduinos and Raspberry Pis.",
-            "I tested it against the commercial cage with several batches of mice. Both gave similar readings for the mice's daytime rest and nighttime activity.",
-            "I also added a live status dashboard, so equipment failures don't cost the lab its research data."
+            "While at UMass Amherst, I worked as a lab technician in the Padilla Lab, which studies circadian rhythm and postpartum depression in mice. The idea was to build an open-source alternative to the IntelliCage, a commercial cage that tracks how mice behave.",
+            "I started with the sensors, testing capacitive sensors wired to Arduinos and Raspberry Pis on my desk, then built them into prototype cages.",
+            "I tested the finished cage against the commercial one with several batches of mice, and both gave similar readings for the mice's daytime rest and nighttime activity. I also added a live status dashboard, so an equipment failure wouldn't cost the lab its research data."
           ],
           link: "",
           linkText: "",
