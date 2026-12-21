@@ -57,7 +57,7 @@ class WalkingAvatar {
       a.x = calm ? 0.5 : side; a.z = 0.55; a.tx = 0.5; a.tz = 0.55; a.t = 0; a.dir = calm ? 0 : side < 0 ? 4 : 12; a.mode = calm ? 'idle' : 'back'; a.wait = 20; a.face = 0;
       this.speak('OK, I am back. Be nice.', false, 4200); this.draw(); return;
     }
-    if (this.still.matches) { if (a.mode === 'back' || a.mode === 'walk') a.mode = 'idle'; if (a.mode === 'idle') { a.dir = 0; a.t = 5; } else if (a.t > 24) { a.mode = a.mode === 'mad' && a.pokes >= 8 ? 'puff' : 'idle'; a.t = a.mode === 'puff' ? 0 : 5; if (a.mode === 'puff') a.pokes = 0; } else return; this.draw(); return; }
+    if (this.still.matches) { if (a.mode === 'back' || a.mode === 'walk') a.mode = 'idle'; if (a.mode === 'idle') { a.dir = 0; a.t = 5; } else if (a.t > (a.mode === 'mad' && a.pokes >= 8 ? 8 : 24)) { a.mode = a.mode === 'mad' && a.pokes >= 8 ? 'puff' : 'idle'; a.t = a.mode === 'puff' ? 0 : 5; if (a.mode === 'puff') a.pokes = 0; } else return; this.draw(); return; }
     if (a.mode === 'idle') {
       this.turn(a.face, 1);
       if (--a.wait < 0) { a.mode = 'walk'; a.tx = 0.2 + Math.random() * 0.6; a.tz = Math.random(); }
@@ -66,7 +66,7 @@ class WalkingAvatar {
       if (d < v) {
         a.mode = 'idle'; a.wait = 14 + Math.random() * 40; a.face = 0;
       } else { this.turn(Math.round(Math.atan2(dx, dz) / (2 * Math.PI) * 16), 2); a.x += dx / d * v; a.z += dz / d * v * 2; }
-    } else if ((a.mode === 'wave' && a.t > 24) || (a.mode === 'jump' && a.t > 8) || (a.mode === 'mad' && a.t > 26)) {
+    } else if ((a.mode === 'wave' && a.t > 24) || (a.mode === 'jump' && a.t > 8) || (a.mode === 'mad' && a.t > (a.pokes >= 8 ? 8 : 26))) {
       if (a.mode === 'mad' && a.pokes >= 8) { a.mode = 'puff'; a.t = 0; a.pokes = 0; }
       else { a.mode = a.mode === 'mad' ? 'sulk' : 'idle'; a.t = 0; a.dir = 0; a.face = 0; a.wait = 16; }
     } else if (a.mode === 'sulk' && a.t > 30) { a.mode = 'idle'; a.wait = 8; }
@@ -84,7 +84,7 @@ class WalkingAvatar {
     const n = a.pokes;
     if (n <= 3) { a.mode = 'wave'; this.speak(['Hi!', 'Hi again!', 'Yes, hello.'][n - 1]); }
     else if (n === 4) { a.mode = 'jump'; this.speak('Whoa, careful.'); }
-    else { a.mode = 'mad'; this.speak(n === 5 ? 'Stop poking me.' : n === 6 ? 'I mean it!' : n === 7 ? 'Last warning!' : 'That is it. I am out!', true, 2800); if (n >= 7) this.window.classList.add('shake'); }
+    else { a.mode = 'mad'; this.speak(n === 5 ? 'Stop poking me.' : n === 6 ? 'I mean it!' : n === 7 ? 'Last warning!' : 'That is it. I am out!', true, n >= 8 ? 1800 : 2800); if (n >= 7) this.window.classList.add('shake'); }
     this.draw();
   }
 }
