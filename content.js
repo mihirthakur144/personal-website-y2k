@@ -13,6 +13,7 @@
   - logo is a picture shown beside the title instead of the menu icon. Leave it out to use the icon.
   - moreLinks adds more links beside the main one: [["Words", "https://..."], ...].
   - note is a short line in italics at the very bottom of the page.
+  - year shows in brackets after the name in the menu.
   - role is the bold line under the title. Leave it out if you don't need it.
   - { group: "Name", items: [ ... ] } puts several projects under their own heading in the menu.
   - Copy a whole { ... }, block to add another project or recommendation.
@@ -48,6 +49,7 @@ const SITE = {
       items: [
         {
           title: "Aapka Mohalla",
+          year: "2026",
           logo: "assets/aapka-mohalla.png",
           role: "Technology and operations, August 2026 to now",
           text: [
@@ -69,6 +71,7 @@ const SITE = {
           items: [
             {
               title: "End Ultrapoverty",
+              year: "2026",
               logo: "assets/end-ultrapoverty.png",
               role: "Independent consultant, July 2026 to now",
               text: [
@@ -82,6 +85,7 @@ const SITE = {
             },
             {
               title: "Litigation law firm",
+              year: "2026",
               role: "Independent consultant, January to August 2026",
               text: [
                 "I helped a boutique litigation firm shape its idea for an AI assistant into a research tool built around each of its cases.",
@@ -94,6 +98,7 @@ const SITE = {
             },
             {
               title: "HK Realty",
+              year: "2025",
               role: "Independent consultant, April to December 2025",
               text: [
                 "This was my first time as an independent consultant. I was looking to work closer to the people my work affected, and it started as a conversation with a friend, which turned into a consulting project with the real estate firm where he worked.",
@@ -108,6 +113,7 @@ const SITE = {
         },
         {
           title: "Amazon Web Services",
+          year: "2026",
           logo: "assets/aws.png",
           logoHeight: 38,
           role: "Software development engineer, September 2022 to April 2026",
@@ -128,6 +134,7 @@ const SITE = {
       items: [
         {
           title: "Smart mouse cage",
+          year: "2022",
           role: "Lab technician, Padilla Lab, UMass Amherst, September 2021 to May 2022",
           text: [
             "While at UMass Amherst, I worked as a lab technician in the Padilla Lab, which studies circadian rhythm and postpartum depression in mice. The idea was to build an open-source alternative to the IntelliCage, a commercial cage that tracks how mice behave.",

@@ -165,7 +165,7 @@
         it.append(head, inner); into.append(it);
         addItems(item.items, inner, path + item.group + ' \u2014 '); return;
       }
-      const b = make('button', 'row', item.title), index = pages.length;
+      const b = make('button', 'row', item.title + (item.year ? ' (' + item.year + ')' : '')), index = pages.length;
       b.type = 'button'; b.addEventListener('click', () => show(index));
       pages.push({ section, item, row: b, path }); it.append(b); into.append(it);
     });
