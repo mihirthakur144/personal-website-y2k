@@ -88,8 +88,8 @@ const SITE = {
                 "Every case had its own workspace, bringing together the firm's case files, current statutes and case law, meeting notes, and AI tools for drafting and reviewing documents. Behind the scenes, a retrieval tool searched the firm's own files and public case law from CourtListener, and brought the most relevant material to the top."
               ],
               note: "{The firm's name is withheld under the terms of a confidentiality agreement.}",
-              link: "https://bethesdaai.org/demos/legal.html",
-              linkText: "Try the demo",
+              link: "",
+              linkText: "",
               images: [null, { src: "images/legal-demo.jpg", caption: "Demo of the case research tool" }]
             },
             {
