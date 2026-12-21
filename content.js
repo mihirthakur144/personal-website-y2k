@@ -63,6 +63,7 @@ const SITE = {
           items: [
             {
               title: "End Ultrapoverty",
+              logo: "assets/end-ultrapoverty.png",
               role: "Independent consultant, July 2026 to now",
               text: [
                 "End Ultrapoverty is a global network of NGOs working on socio-economic inclusion. I advise an AI initiative that organizes lectures, workshops and shared projects among more than 20 member organizations, such as BRAC, IPA and Village Enterprise.",
