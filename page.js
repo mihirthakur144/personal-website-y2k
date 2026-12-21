@@ -123,10 +123,10 @@
       const url = (id) => 'https://open.spotify.com/playlist/' + id;
       const tiles = item.playlists.map(([name, id], i) => {
         const tile = make('button', 'cd'), disc = make('img');
-        tile.type = 'button'; tile.setAttribute('role', 'option'); tile.title = 'Double-click to open in Spotify';
+        tile.type = 'button'; tile.setAttribute('role', 'option'); tile.title = touch.matches ? 'Tap to open in Spotify' : 'Double-click to open in Spotify';
         disc.src = 'assets/disc-still.png'; disc.alt = ''; disc.width = disc.height = 48;
         tile.append(disc, make('span', '', name));
-        tile.addEventListener('click', () => pick(i));
+        tile.addEventListener('click', () => { pick(i); if (touch.matches) window.open(url(id), '_blank', 'noopener'); });
         tile.addEventListener('dblclick', () => window.open(url(id), '_blank', 'noopener'));
         tile.addEventListener('keydown', (e) => {
           const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -149,6 +149,15 @@
       pick(0);
     }
     box.append(tasks, files); wrap.append(bar, box); return wrap;
+  }
+
+  /* Phones: the menu opens from a button in the top bar, and every page change brings the text window into view. */
+  const phone = window.matchMedia('(max-width: 820px)'), touch = window.matchMedia('(pointer: coarse)');
+  let started = false;
+  function menuOpen(open) {
+    $('window').classList.toggle('menu-open', open);
+    $('menuBtn').setAttribute('aria-expanded', open); $('menuShade').hidden = !open;
+    if (open) $('menuWin').style.top = Math.max(10, $('menuBtn').getBoundingClientRect().bottom + 8) + 'px';
   }
 
   /* Every page in order: home, then each item of each shown section. The arrows walk through this list. */
@@ -203,6 +212,11 @@
     }
     if (item.note) article.append(make('p', 'note', item.note));
     $('article').replaceChildren(article); $('text').scrollTop = 0;
+    if (started && phone.matches) {
+      menuOpen(false);
+      const top = document.querySelector('.w-text').getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * 0.25) window.scrollTo({ top: scrollY + top - 8, behavior: calm.matches ? 'auto' : 'smooth' });
+    }
     $('where').textContent = current === 0 ? SITE.home.label : (section.label + ' \u2014 ' + pages[current].path).replace(/ \u2014 $/, '');
 
     document.querySelectorAll('.bb[data-section]').forEach((b) => b.classList.toggle('on', b.dataset.section === section.label));
@@ -315,5 +329,9 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && enlarged) shrink(); });
   $('prev').addEventListener('click', () => step(-1));
   $('next').addEventListener('click', () => step(1));
-  show(0);
+  $('menuBtn').addEventListener('click', () => menuOpen(!$('window').classList.contains('menu-open')));
+  $('menuShade').addEventListener('click', () => menuOpen(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('window').classList.contains('menu-open')) { menuOpen(false); $('menuBtn').focus(); } });
+  phone.addEventListener('change', () => { if (!phone.matches) menuOpen(false); });
+  show(0); started = true;
 })();

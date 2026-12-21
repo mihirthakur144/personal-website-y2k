@@ -14,13 +14,15 @@
 <div class="desk" id="window">
   <header class="topbar">
     <span class="name" id="name"></span>
+    <button type="button" class="cv bb" id="menuBtn" aria-expanded="false" aria-controls="menuWin"><img src="assets/house-still.png" alt="">Menu</button>
     <button type="button" class="cv bb" id="theme"></button>
     <span id="barButtons"></span>
     <button type="button" class="cv bb" id="cv"><svg width="12" height="12" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h3v3h2v1H7v1H6v1H5v1H4V6H3V5H2V4H1V3h2ZM0 7h1v1h7V7h1v2H0Z" fill="#03061A"/></svg>Download CV</button>
   </header>
+  <button type="button" class="menushade" id="menuShade" aria-label="Close menu" hidden></button>
   <div class="layout">
     <div class="side">
-      <nav class="win w-menu" aria-label="Menu">
+      <nav class="win w-menu" id="menuWin" aria-label="Menu">
         <header class="title"><span>Menu</span></header>
         <div class="pane"><ul class="tree" id="menu"></ul></div>
       </nav>
@@ -41,8 +43,10 @@
         <span id="where"></span>
       </header>
       <div class="pane">
+        <div class="arrows">
         <button type="button" class="arrow back" id="prev" aria-label="Previous page"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v7H4V6H3V5H2V4H1V3h1V2h1V1h1Z" fill="#03061A"/></svg></button>
         <button type="button" class="arrow" id="next" aria-label="Next page"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0Z" fill="#03061A"/></svg></button>
+        </div>
         <div class="page" id="text" tabindex="0">
           <div id="article"></div>
         </div>

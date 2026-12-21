@@ -165,6 +165,29 @@ a.task:not([href]){color:#7B8BB0;cursor:default}
 .dark .cd{color:#E6E9F0}
 @media(max-width:820px){.xlabel{display:none}.folder{flex-direction:column}.files{order:-1}.tasks{width:auto}.files{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
 
+/* phone menu button and its dimmer: only on phones */
+#menuBtn,.menushade{display:none}
+@media(max-width:820px){
+#menuBtn{display:inline-flex}
+.w-menu{display:none}
+.menu-open .w-menu{display:flex;position:fixed;z-index:21;left:10px;right:10px;max-height:calc(100vh - 100px)}
+.menu-open .w-menu .pane{overflow:auto}
+.menushade{display:block;position:fixed;inset:0;z-index:20;border:0;padding:0;background:rgba(3,6,26,.55)}
+.menushade[hidden]{display:none}
+.w-text{min-height:0}
+.w-text .pane{flex:none}
+.page{position:static;overflow:visible}
+.arrows{position:sticky;top:8px;z-index:3;display:flex;justify-content:flex-end;gap:8px;padding:10px 10px 0;pointer-events:none}
+.arrows .arrow{position:static;width:44px;height:44px;pointer-events:auto}
+.arrows:has(.arrow[hidden]+.arrow[hidden]){display:none}
+.page{padding-top:6px}
+.heading{padding-right:0}
+.row{min-height:44px}
+.bb{height:34px}
+.xback{min-height:40px}
+.tbody .task{padding:6px 0}
+}
+
 /* dark mode */
 .dark{background-image:linear-gradient(rgba(3,6,26,.62),rgba(3,6,26,.62)),url(assets/wallpaper.jpg);color:#E6E9F0}
 .dark .topbar,.dark .title,.dark .big .vbar{background:linear-gradient(180deg,#5A74B8 0,#24408C 9%,#142C6E 40%,#142C6E 70%,#1E3A86 92%,#0A1A48 100%);border-color:#0A1A48}
