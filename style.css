@@ -155,3 +155,4 @@ article .shot:has(img.slot){width:fit-content;max-width:100%}
 .caption{width:0;min-width:100%;margin:8px 0 0;font-style:italic;font-size:14px;opacity:.8}
 .big .caption{display:none}
 .note{font-style:italic;font-size:14px;opacity:.8}
+.shotrow .shot+.shot img.slot,.shotrow .shot:has(+.shot) img.slot{max-height:250px}
