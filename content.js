@@ -102,7 +102,7 @@ const SITE = {
               role: "Independent consultant, April to December 2025",
               text: [
                 "This was my first time as an independent consultant. I was looking to work closer to the people my work affected, and it started as a conversation with a friend, which turned into a consulting project with the real estate firm where he worked.",
-                "I turned that conversation into AI search workflows that research property listings across eight county portals in Georgia, USA. They help the team shortlist properties and look up key details, like building permits and the distance to commercial spaces.",
+                "I turned that conversation into AI search workflows that research property listings across eight county portals in Georgia, USA. They help the team shortlist properties and look up key details, like building permits and the distance to commercial spaces. They also pull in state traffic data, so the team can see how many cars pass each property a day.",
                 "I took it from that first conversation to a working system, and over the next six months it helped the firm find and close 23 deals."
               ],
               link: "",
