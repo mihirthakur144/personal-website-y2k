@@ -149,3 +149,4 @@ article .shot.big{width:min(92vw,108vh,980px);margin:calc(min(92vw,108vh,980px)*
 article .shot:has(img.slot){width:fit-content;max-width:100%}
 .zoom img.slot{aspect-ratio:auto;width:auto;max-width:100%;max-height:440px;height:auto}
 .big .zoom img.slot{max-height:80vh;margin:0 auto}
+.heading img.logo{image-rendering:auto}

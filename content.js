@@ -9,6 +9,7 @@
   - Put your CV in the "files" folder and set cv to its path.
   - link is a full address starting with https://. Leave "" if there is none yet.
   - To put a link inside a sentence, write [the words](https://the-address.com).
+  - logo is a picture shown beside the title instead of the menu icon. Leave it out to use the icon.
   - role is the bold line under the title. Leave it out if you don't need it.
   - { group: "Name", items: [ ... ] } puts several projects under their own heading in the menu.
   - Copy a whole { ... }, block to add another project or recommendation.
@@ -30,7 +31,7 @@ const SITE = {
     title: "Hi, I'm Mihir",
     text: [
       "I'm a software engineer working where technology meets social impact.",
-      "I work on technology and operations at [Aapka Mohalla](https://aapkamohalla.com), where we're creating a unified city-level civic dataset for Indian cities and combining it with in-person engagement to address local issues. I also consult for [End Ultrapoverty](https://endultrapoverty.org), a global network of NGOs working on socio-economic inclusion.",
+      "I work on technology and operations at [Aapka Mohalla](https://aapkamohalla.com), where we're creating a unified civic dataset for Indian cities and combining it with in-person engagement to address local issues. I also consult for [End Ultrapoverty](https://endultrapoverty.org), a global network of NGOs working on socio-economic inclusion.",
       "From 2022 to 2026 I was a software engineer at [Amazon Web Services](https://aws.amazon.com), working on its cloud file storage. There I worked on everything from the lowest layers of the storage system to issues customers faced directly, which taught me to balance performance with what customers actually need."
     ],
     images: [null, null, null, "images/mihir-waterfall.jpg"]
@@ -43,6 +44,7 @@ const SITE = {
       items: [
         {
           title: "Aapka Mohalla",
+          logo: "assets/aapka-mohalla.png",
           role: "Technology and operations, August 2026 to now",
           text: [
             "At Aapka Mohalla, we're working on two connected problems: access to civic information, and civic engagement. Our approach has two parts. The first is technology that makes public information easy to find and understand, for the whole country rather than one city at a time, instead of leaving it buried in poorly designed government websites. The second is building community on the ground, through social media and carefully planned in-person events, so residents can report local issues.",
