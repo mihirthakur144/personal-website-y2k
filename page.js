@@ -72,48 +72,82 @@
     p.append(text.slice(from)); return p;
   }
 
-  /* Music recs: a "My Music" style folder. Each playlist is a CD; the blue task panel on the left acts on the one picked. */
-  function folder(item, section) {
+  /* Music recs, laid out like an XP "My Music" folder. The first page holds one folder per genre; each genre folder
+     holds its playlists as CDs. A toolbar with Back and an address bar sits on top, and a blue task panel on the left. */
+  const folderIcon = '<svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">'
+    + '<path d="M1 3h5l1 1h7v1H1Z" fill="#B88A1E"/><path d="M1 4h1v9H1Z" fill="#B88A1E"/>'
+    + '<path d="M2 4h4l1 1h7v8H2Z" fill="#F4C842"/>'
+    + '<path d="M6 6h6v5H6Z" fill="#C9D6F0"/><path d="M8 7h2v3H8Z" fill="#7F9DB9"/>'
+    + '<path d="M1 7h13l1 0-1 7H1Z" fill="#FFDF7A"/><path d="M1 13h13v1H1Z" fill="#B88A1E"/><path d="M14 7h1l-1 7h-1Z" fill="#D9A93A"/>'
+    + '<path d="M2 8h11v1H2Z" fill="#FFF0B8"/></svg>';
+  const backIcon = '<svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">'
+    + '<path d="M3 0h4v1h1v1h1v1h1v4H9v1H8v1H7v1H3V9H2V8H1V7H0V3h1V2h1V1h1Z" fill="#2E9E2E"/>'
+    + '<path d="M4 2h1v1H4v1h4v2H4v1h1v1H4V7H3V6H2V4h1V3h1Z" fill="#FFFFFF"/></svg>';
+
+  function explorer(section, item, isRoot) {
+    const wrap = make('div', 'explorer'), bar = make('div', 'xbar'), back = make('button', 'xback'), addr = make('div', 'xaddr');
+    back.type = 'button'; back.innerHTML = backIcon; back.append(make('span', '', 'Back'));
+    back.disabled = isRoot; back.setAttribute('aria-label', 'Back to ' + section.label);
+    back.addEventListener('click', () => show(musicRoot(section)));
+    addr.append(make('span', 'xlabel', 'Address'));
+    const path = make('span', 'xpath'); path.innerHTML = folderIcon.replace(/width="48" height="48"/, 'width="16" height="16"');
+    path.append(section.label + (isRoot ? '' : ' \\ ' + item.title)); addr.append(path);
+    bar.append(back, addr);
+
     const box = make('div', 'folder'), tasks = make('aside', 'tasks'), files = make('div', 'files');
-    files.setAttribute('role', 'listbox'); files.setAttribute('aria-label', item.title + ' playlists');
     const panel = (name) => { const p = make('section', 'tpanel'), body = make('div', 'tbody'); p.append(make('h3', '', name), body); tasks.append(p); return body; };
-    const doTasks = panel('Music tasks'), details = panel('Details'), places = panel('Other places');
-    const open = make('a', 'task', 'Open in Spotify');
-    open.target = '_blank'; open.rel = 'noopener';
-    doTasks.append(open);
-    const all = make('p', 'tdim', item.playlists.length + ' playlists'); doTasks.append(all);
-    section.items.filter((other) => other !== item).forEach((other) => {
-      const go = make('button', 'task', other.title); go.type = 'button';
-      go.addEventListener('click', () => show(pages.findIndex((p) => p.item === other)));
-      places.append(go);
-    });
-    const url = (id) => 'https://open.spotify.com/playlist/' + id;
-    const tiles = item.playlists.map(([name, id, songs], i) => {
-      const tile = make('button', 'cd'), disc = make('img'), label = make('span', '', name);
-      tile.type = 'button'; tile.setAttribute('role', 'option'); tile.title = 'Double-click to open in Spotify';
-      disc.src = 'assets/disc-still.png'; disc.alt = ''; disc.width = disc.height = 48;
-      tile.append(disc, label);
-      tile.addEventListener('click', () => pick(i));
-      tile.addEventListener('dblclick', () => window.open(url(id), '_blank', 'noopener'));
-      tile.addEventListener('keydown', (e) => {
-        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (e.key === 'Enter') window.open(url(id), '_blank', 'noopener');
-        else if (step) { e.preventDefault(); pick((i + step + tiles.length) % tiles.length, true); }
+    const link = (words, to) => { const go = make('button', 'task', words); go.type = 'button'; go.addEventListener('click', () => show(to)); return go; };
+
+    if (isRoot) {
+      files.setAttribute('aria-label', section.label + ' folders');
+      section.items.forEach((genre) => {
+        const tile = make('button', 'cd fold');
+        tile.type = 'button'; tile.innerHTML = folderIcon; tile.append(make('span', '', genre.title));
+        tile.setAttribute('aria-label', 'Open ' + genre.title + ', ' + genre.playlists.length + ' playlists');
+        tile.addEventListener('click', () => show(pages.findIndex((p) => p.item === genre)));
+        files.append(tile);
       });
-      files.append(tile); return tile;
-    });
-    function pick(i, focus) {
-      const [name, id, songs] = item.playlists[i];
-      tiles.forEach((t, k) => {
-        t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1;
-        t.querySelector('img').src = 'assets/disc' + (k === i && !calm.matches ? '.gif' : '-still.png');
+      const details = panel('Details');
+      details.append(make('b', '', section.label), make('p', '', section.items.length + ' folders'),
+        make('p', '', section.items.reduce((n, g) => n + g.playlists.length, 0) + ' Spotify playlists'));
+      panel('Other places').append(link(SITE.home.label, 0));
+    } else {
+      files.setAttribute('role', 'listbox'); files.setAttribute('aria-label', item.title + ' playlists');
+      const doTasks = panel('Music tasks'), details = panel('Details'), places = panel('Other places');
+      const open = make('a', 'task', 'Open in Spotify');
+      open.target = '_blank'; open.rel = 'noopener';
+      doTasks.append(open, make('p', 'tdim', item.playlists.length + ' playlists'));
+      places.append(link(section.label, musicRoot(section)));
+      section.items.filter((other) => other !== item).forEach((other) => places.append(link(other.title, pages.findIndex((p) => p.item === other))));
+      const url = (id) => 'https://open.spotify.com/playlist/' + id;
+      const tiles = item.playlists.map(([name, id], i) => {
+        const tile = make('button', 'cd'), disc = make('img');
+        tile.type = 'button'; tile.setAttribute('role', 'option'); tile.title = 'Double-click to open in Spotify';
+        disc.src = 'assets/disc-still.png'; disc.alt = ''; disc.width = disc.height = 48;
+        tile.append(disc, make('span', '', name));
+        tile.addEventListener('click', () => pick(i));
+        tile.addEventListener('dblclick', () => window.open(url(id), '_blank', 'noopener'));
+        tile.addEventListener('keydown', (e) => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (e.key === 'Enter') window.open(url(id), '_blank', 'noopener');
+          else if (e.key === 'Backspace') show(musicRoot(section));
+          else if (step) { e.preventDefault(); pick((i + step + tiles.length) % tiles.length, true); }
+        });
+        files.append(tile); return tile;
       });
-      if (focus) tiles[i].focus();
-      open.href = url(id); open.setAttribute('aria-label', 'Open ' + name + ' in Spotify');
-      details.replaceChildren(make('b', '', name), make('p', '', 'Spotify playlist'), make('p', '', 'Genre: ' + item.title), make('p', '', songs + ' songs'));
+      const pick = (i, focus) => {
+        const [name, id, songs] = item.playlists[i];
+        tiles.forEach((t, k) => {
+          t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1;
+          t.querySelector('img').src = 'assets/disc' + (k === i && !calm.matches ? '.gif' : '-still.png');
+        });
+        if (focus) tiles[i].focus();
+        open.href = url(id); open.setAttribute('aria-label', 'Open ' + name + ' in Spotify');
+        details.replaceChildren(make('b', '', name), make('p', '', 'Spotify playlist'), make('p', '', 'Genre: ' + item.title), make('p', '', songs + ' songs'));
+      };
+      pick(0);
     }
-    pick(0);
-    box.append(tasks, files); return box;
+    box.append(tasks, files); wrap.append(bar, box); return wrap;
   }
 
   /* Every page in order: home, then each item of each shown section. The arrows walk through this list. */
@@ -128,6 +162,7 @@
     /* Nothing to go back to on the first page. Hand keyboard focus on before the button goes gray. */
     if (current === 0 && document.activeElement === $('prev')) $('next').focus();
     $('prev').disabled = current === 0;
+    $('prev').hidden = $('next').hidden = !!pages[current].music;
 
     const article = make('article'), heading = make('div', 'heading');
     let mark = icon(section.icon, 44);
@@ -135,7 +170,7 @@
     heading.append(mark, make('h1', '', item.title));
     /* Pictures sit between the paragraphs: paragraph 1, picture 1, paragraph 2, picture 2, and any left over at the end. */
     article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []));
-    if (item.playlists) article.append(folder(item, section));
+    if (pages[current].music) article.append(explorer(section, item, !!pages[current].root));
     /* Each entry: null for none, one picture, or a list of pictures shown side by side.
        A picture is a path, or { src, caption } for an italic caption underneath. */
     const groups = item.images.map((e) => (e === null ? null : Array.isArray(e) ? e : [e]));
@@ -166,7 +201,7 @@
     }
     if (item.note) article.append(make('p', 'note', item.note));
     $('article').replaceChildren(article); $('text').scrollTop = 0;
-    $('where').textContent = current === 0 ? SITE.home.label : section.label + ' \u2014 ' + pages[current].path + item.title;
+    $('where').textContent = current === 0 ? SITE.home.label : pages[current].root ? section.label : section.label + ' \u2014 ' + pages[current].path + item.title;
 
     document.querySelectorAll('.bb[data-section]').forEach((b) => b.classList.toggle('on', b.dataset.section === section.label));
     pages.forEach((page, i) => {
@@ -244,15 +279,20 @@
     box.append(strip); box.hidden = false;
   }
 
-  /* Sections marked inBar get a button in the top bar. Their pages come after the menu's in the arrows' order. */
+  /* Sections marked inBar get a button in the top bar. A section of playlists opens as a folder of genre folders,
+     outside the arrows' order; any other section's pages come after the menu's in the arrows' order. */
   SITE.menu.filter((m) => m.inBar && !m.hidden).forEach((section) => {
-    const b = make('button', 'cv bb'), first = pages.length;
+    const b = make('button', 'cv bb'), first = pages.length, music = section.items.every((i) => i.playlists);
     b.type = 'button'; b.dataset.section = section.label;
     b.append(icon(section.icon, 16), make('span', '', section.label));
     b.addEventListener('click', () => show(first));
-    section.items.forEach((item) => pages.push({ section, item, path: '' }));
+    if (music) pages.push({ section, item: { title: section.label, text: [], images: [] }, path: '', music: true, root: true });
+    section.items.forEach((item) => pages.push({ section, item, path: '', music }));
     $('barButtons').append(b);
   });
+  function musicRoot(section) { return pages.findIndex((p) => p.root && p.section === section); }
+  /* The arrows step through every page except the music folders. */
+  const step = (by) => { let i = current; do { i = (i + by + pages.length) % pages.length; } while (pages[i].music); show(i); };
 
   /* Light and dark mode. Starts from the visitor's system setting and remembers their choice. */
   const sun = '<svg width="13" height="13" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 0h1v2H6ZM6 11h1v2H6ZM0 6h2v1H0ZM11 6h2v1h-2ZM2 2h1v1H2ZM10 2h1v1h-1ZM2 10h1v1H2ZM10 10h1v1h-1ZM5 3h3v1h1v1h1v3H9v1H8v1H5V9H4V8H3V5h1V4h1Z" fill="#03061A"/></svg>';
@@ -271,7 +311,7 @@
   if (!SITE.name.startsWith('[')) document.title = SITE.name;
   $('shade').addEventListener('click', shrink);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && enlarged) shrink(); });
-  $('prev').addEventListener('click', () => show(current - 1));
-  $('next').addEventListener('click', () => show(current + 1));
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
   show(0);
 })();
