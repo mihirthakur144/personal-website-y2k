@@ -56,7 +56,7 @@ const SITE = {
           link: "https://aapkamohalla.com",
           linkText: "Visit Aapka Mohalla",
           moreLinks: [["Instagram", "https://www.instagram.com/aapka.mohalla/"]],
-          images: []
+          images: [null, "images/mumbai-train.jpg", "images/civic-picnic.jpg"]
         },
         {
           group: "Independent contractor",
