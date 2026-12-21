@@ -90,7 +90,7 @@ const SITE = {
               note: "{The firm's name is withheld under the terms of a confidentiality agreement.}",
               link: "",
               linkText: "",
-              images: [null, { src: "images/legal-demo.jpg", caption: "Demo of the case research tool" }]
+              images: [null, { src: "images/legal-demo.jpg", caption: "Demo for the litigation firm, February 2026" }]
             },
             {
               title: "HK Realty",
@@ -102,7 +102,7 @@ const SITE = {
               ],
               link: "",
               linkText: "",
-              images: [null, { src: "images/property-map.jpg", caption: "Shortlisted properties in Jackson County, Georgia" }]
+              images: [null, { src: "images/property-map.jpg", caption: "Shortlisted properties in Jackson County, Georgia, September 2026" }]
             },
           ]
         },
