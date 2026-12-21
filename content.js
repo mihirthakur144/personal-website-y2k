@@ -49,7 +49,7 @@ const SITE = {
           text: [
             "At Aapka Mohalla, we're working on two connected problems: access to civic information, and civic engagement. Our approach has two parts. The first is technology that makes public information, like budgets for parks and maternity wards, easy to find and understand at the local level. The second is building community in person, through social media outreach and events, so residents can report local issues.",
             "Our community is based in Mumbai for now, but we've collected civic data for nine cities. I managed our data engineers and collected Bangalore's data myself, then helped present it in a way that's easy to use. In Mumbai, I also help organize our in-person events.",
-            "Aapka Mohalla has been featured in [LocalSamosa](https://www.localsamosa.com/people-culture/citizens-are-turning-data-verification-into-accountability-12515272) and mid-day."
+            "Aapka Mohalla has been featured in [mid-day](https://www.mid-day.com/sunday-mid-day/article/taking-back-the-power-use-aapka-mohalla-and-legal-atlas-to-help-you-simplify-governance-23646168) and [LocalSamosa](https://www.localsamosa.com/people-culture/citizens-are-turning-data-verification-into-accountability-12515272)."
           ],
           link: "https://aapkamohalla.com",
           linkText: "Visit Aapka Mohalla",
