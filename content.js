@@ -59,7 +59,7 @@ const SITE = {
           images: [null, null, "images/civic-picnic.jpg"]
         },
         {
-          group: "Independent contractor",
+          group: "Independent consultant",
           items: [
             {
               title: "End Ultrapoverty",
