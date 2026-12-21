@@ -83,8 +83,8 @@ const SITE = {
               title: "Litigation law firm",
               role: "Independent consultant, January to August 2026",
               text: [
-                "I built an AI case research system for a boutique litigation firm. It finds and ranks the most relevant material, including case law from CourtListener.",
-                "Each case has its own workspace, tied to the firm's case files. It brings together case summaries, current statutes and case law, meeting notes, and AI help with drafting and document analysis.",
+                "A boutique litigation firm brought me in as a consultant to help its lawyers with research. It started as the idea of a simple AI assistant, and I helped shape it into something bigger: a research system built around each case.",
+                "Every case now has its own workspace, tied to the firm's case files, where lawyers find case summaries, current statutes and case law, meeting notes, and AI help with drafting and reviewing documents. Behind it, a retrieval (RAG) tool searches the firm's own files and public case law from CourtListener, and brings the most relevant material to the top.",
                 "Built with Postgres and pgvector, voyage-law-2 embeddings with reranking, and LangGraph."
               ],
               link: "",
