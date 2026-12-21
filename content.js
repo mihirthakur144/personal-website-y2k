@@ -109,6 +109,7 @@ const SITE = {
         {
           title: "Amazon Web Services",
           logo: "assets/aws.png",
+          logoHeight: 38,
           role: "Software development engineer, September 2022 to April 2026",
           text: [
             "In 2022 I joined Amazon Web Services to work on Elastic File System (EFS), the cloud file storage that many companies run on.",

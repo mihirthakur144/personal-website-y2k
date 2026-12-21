@@ -87,7 +87,7 @@
 
     const article = make('article'), heading = make('div', 'heading');
     let mark = icon(section.icon, 44);
-    if (item.logo) { mark = make('img', 'logo'); mark.src = item.logo; mark.alt = ''; }
+    if (item.logo) { mark = make('img', 'logo'); mark.src = item.logo; mark.alt = ''; if (item.logoHeight) mark.style.height = item.logoHeight + 'px'; }
     heading.append(mark, make('h1', '', item.title));
     /* Pictures sit between the paragraphs: paragraph 1, picture 1, paragraph 2, picture 2, and any left over at the end. */
     article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []));
