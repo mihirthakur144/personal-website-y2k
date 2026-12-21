@@ -138,7 +138,7 @@ const SITE = {
           year: "2022",
           role: "Lab technician, Padilla Lab, UMass Amherst, September 2021 to May 2022",
           text: [
-            "While at UMass Amherst, I worked as a lab technician in the Padilla Lab, which studies circadian rhythm and postpartum depression in mice. The idea was to build an open-source alternative to the IntelliCage, a commercial cage that tracks how mice behave.",
+            "While at UMass Amherst, I worked as a lab technician in the Padilla Lab, which studies circadian rhythm and postpartum depression in mice. The idea was to build an open-source alternative to the commercial cages that track how mice behave.",
             "I started with the sensors, testing capacitive sensors wired to Arduinos and Raspberry Pis on my desk, then built them into prototype cages.",
             "I tested the finished cage against the commercial one with several batches of mice, and both gave similar readings for the mice's daytime rest and nighttime activity. I also added a live status dashboard, so an equipment failure wouldn't cost the lab its research data."
           ],
