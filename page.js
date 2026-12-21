@@ -203,7 +203,7 @@
     }
     if (item.note) article.append(make('p', 'note', item.note));
     $('article').replaceChildren(article); $('text').scrollTop = 0;
-    $('where').textContent = current === 0 ? SITE.home.label : pages[current].root ? section.label : section.label + ' \u2014 ' + pages[current].path + item.title;
+    $('where').textContent = current === 0 ? SITE.home.label : (section.label + ' \u2014 ' + pages[current].path).replace(/ \u2014 $/, '');
 
     document.querySelectorAll('.bb[data-section]').forEach((b) => b.classList.toggle('on', b.dataset.section === section.label));
     pages.forEach((page, i) => {
