@@ -47,7 +47,7 @@ const SITE = {
           logo: "assets/aapka-mohalla.png",
           role: "Technology and operations, August 2026 to now",
           text: [
-            "At Aapka Mohalla, we're working on two connected problems: access to civic information, and civic engagement. Our approach has two parts. The first is technology that makes public information easy to find and understand, for the whole country rather than one city at a time, instead of leaving it buried in poorly designed government websites. The second is building community on the ground, through social media and carefully planned in-person events, so residents can report local issues.",
+            "At Aapka Mohalla, we're working on two connected problems: access to civic information, and civic engagement. Our approach has two parts. The first is technology that makes public information, like budgets for parks and maternity wards, easy to find and understand at the local level. The second is building community in person, through social media outreach and events, so residents can report local issues.",
             "I designed a web app where residents can browse and locate over 1,000 public facilities in Bangalore, from maternity wards to parks. An AI pipeline I built turns complex civic documents into summaries people can read in the app.",
             "I also built the pipeline for a central dataset of civic documents, such as ward budgets and work tenders, which The Hindu newspaper has requested. Our social media outreach grew our Instagram from 1,000 to 10,000 followers and brought in over 200 volunteer sign-ups."
           ],
