@@ -32,6 +32,8 @@ a:hover{color:#B34700}
 .row:hover{background:#E3ECFC}
 .row img{flex:none;width:22px;height:22px;image-rendering:pixelated}
 .row.head{font-weight:700}
+.row.sub{font-weight:600}
+.tree ul ul{margin-left:5px}
 .sign{flex:none;display:grid;place-items:center;width:11px;height:11px;border:1px solid #7A8499;border-radius:1px;background:linear-gradient(180deg,#FFFFFF,#DCE3EE);font:700 11px/1 monospace;color:#03061A}
 .sign svg{display:block}
 .row.on,.row.on:hover{background:#316AC5;color:#FFFFFF}

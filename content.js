@@ -9,6 +9,7 @@
   - link is a full address starting with https://. Leave "" if there is none yet.
   - To put a link inside a sentence, write [the words](https://the-address.com).
   - role is the bold line under the title. Leave it out if you don't need it.
+  - { group: "Name", items: [ ... ] } puts several projects under their own heading in the menu.
   - Copy a whole { ... }, block to add another project or recommendation.
 */
 const SITE = {
@@ -52,40 +53,45 @@ const SITE = {
           images: ["", "", ""]
         },
         {
-          title: "End Ultrapoverty",
-          role: "Independent consultant, July 2026 to now",
-          text: [
-            "End Ultrapoverty is a global network of NGOs working on socio-economic inclusion. I advise an AI initiative that organizes lectures, workshops and shared projects among more than 20 member organizations, such as BRAC, IPA and Village Enterprise.",
-            "I led the proposal for an AI-enabled resource library for members and presented it to the leadership.",
-            "I also reviewed research on coaching and socio-economic inclusion to find people using technology in new ways in the field, and shortlisted speakers for the workshops."
-          ],
-          link: "https://endultrapoverty.org",
-          linkText: "Visit End Ultrapoverty",
-          images: ["", "", ""]
-        },
-        {
-          title: "Litigation law firm",
-          role: "Independent consultant, January to August 2026",
-          text: [
-            "I built an AI case research system for a boutique litigation firm. It finds and ranks the most relevant material, including case law from CourtListener.",
-            "Each case has its own workspace, tied to the firm's case files. It brings together case summaries, current statutes and case law, meeting notes, and AI help with drafting and document analysis.",
-            "Built with Postgres and pgvector, voyage-law-2 embeddings with reranking, and LangGraph."
-          ],
-          link: "",
-          linkText: "",
-          images: ["", "", ""]
-        },
-        {
-          title: "HK Realty",
-          role: "Independent consultant, April to December 2025",
-          text: [
-            "I designed AI search workflows that research property listings across eight county portals in Georgia, USA.",
-            "They help shortlist properties and look up key details, like building permits and the distance to commercial spaces.",
-            "I took the project from pitch to a working system, and it helped the firm find and close 23 deals over the next six months."
-          ],
-          link: "",
-          linkText: "",
-          images: ["", "", ""]
+          group: "Independent contractor",
+          items: [
+            {
+              title: "End Ultrapoverty",
+              role: "Independent consultant, July 2026 to now",
+              text: [
+                "End Ultrapoverty is a global network of NGOs working on socio-economic inclusion. I advise an AI initiative that organizes lectures, workshops and shared projects among more than 20 member organizations, such as BRAC, IPA and Village Enterprise.",
+                "I led the proposal for an AI-enabled resource library for members and presented it to the leadership.",
+                "I also reviewed research on coaching and socio-economic inclusion to find people using technology in new ways in the field, and shortlisted speakers for the workshops."
+              ],
+              link: "https://endultrapoverty.org",
+              linkText: "Visit End Ultrapoverty",
+              images: ["", "", ""]
+            },
+            {
+              title: "Litigation law firm",
+              role: "Independent consultant, January to August 2026",
+              text: [
+                "I built an AI case research system for a boutique litigation firm. It finds and ranks the most relevant material, including case law from CourtListener.",
+                "Each case has its own workspace, tied to the firm's case files. It brings together case summaries, current statutes and case law, meeting notes, and AI help with drafting and document analysis.",
+                "Built with Postgres and pgvector, voyage-law-2 embeddings with reranking, and LangGraph."
+              ],
+              link: "",
+              linkText: "",
+              images: ["", "", ""]
+            },
+            {
+              title: "HK Realty",
+              role: "Independent consultant, April to December 2025",
+              text: [
+                "I designed AI search workflows that research property listings across eight county portals in Georgia, USA.",
+                "They help shortlist properties and look up key details, like building permits and the distance to commercial spaces.",
+                "I took the project from pitch to a working system, and it helped the firm find and close 23 deals over the next six months."
+              ],
+              link: "",
+              linkText: "",
+              images: ["", "", ""]
+            },
+          ]
         },
         {
           title: "Amazon Web Services",

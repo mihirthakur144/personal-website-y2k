@@ -94,7 +94,7 @@
     $('article').replaceChildren(article); $('text').scrollTop = 0;
     $('pictures').replaceChildren(...item.images.map((src, i) => picture(src, i, item)));
     $('pictures').hidden = !item.images.length;
-    $('where').textContent = current === 0 ? SITE.name : section.label + ' \u2014 ' + item.title;
+    $('where').textContent = current === 0 ? SITE.name : section.label + ' \u2014 ' + pages[current].path + item.title;
 
     pages.forEach((page, i) => {
       page.row.classList.toggle('on', i === current);
@@ -121,11 +121,26 @@
       sign.innerHTML = list.hidden ? signs.shut : signs.open;
       row.setAttribute('aria-expanded', !list.hidden);
     });
-    section.items.forEach((item) => {
-      const it = make('li'), b = make('button', 'row', item.title), index = pages.length;
+    /* An item can be a group of items with its own fold-away heading. */
+    const addItems = (items, into, path) => items.forEach((item) => {
+      const it = make('li');
+      if (item.group) {
+        const head = make('button', 'row head sub'), mark = make('span', 'sign'), inner = make('ul');
+        head.type = 'button'; mark.innerHTML = signs.open; head.setAttribute('aria-expanded', 'true');
+        head.append(mark, make('span', '', item.group));
+        head.addEventListener('click', () => {
+          inner.hidden = !inner.hidden;
+          mark.innerHTML = inner.hidden ? signs.shut : signs.open;
+          head.setAttribute('aria-expanded', !inner.hidden);
+        });
+        it.append(head, inner); into.append(it);
+        addItems(item.items, inner, path + item.group + ' \u2014 '); return;
+      }
+      const b = make('button', 'row', item.title), index = pages.length;
       b.type = 'button'; b.addEventListener('click', () => show(index));
-      pages.push({ section, item, row: b }); it.append(b); list.append(it);
+      pages.push({ section, item, row: b, path }); it.append(b); into.append(it);
     });
+    addItems(section.items, list, '');
     li.append(list);
   });
 
