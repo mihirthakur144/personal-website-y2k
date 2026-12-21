@@ -125,7 +125,7 @@ const SITE = {
           link: "https://aws.amazon.com/efs/",
           linkText: "About Amazon EFS",
           moreLinks: [["About Amazon FSx for OpenZFS", "https://aws.amazon.com/fsx/openzfs/"]],
-          images: []
+          images: [{ src: "images/joining-amazon.jpg", caption: "Joining Amazon, 2022" }, null, { src: "images/aws-team.jpg", caption: "With the team, 2025" }]
         }
       ]
     },
