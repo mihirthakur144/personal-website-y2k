@@ -87,8 +87,9 @@
   function explorer(section, item, isRoot) {
     const wrap = make('div', 'explorer'), bar = make('div', 'xbar'), back = make('button', 'xback'), addr = make('div', 'xaddr');
     back.type = 'button'; back.innerHTML = backIcon; back.append(make('span', '', 'Back'));
-    back.disabled = isRoot; back.setAttribute('aria-label', 'Back to ' + section.label);
-    back.addEventListener('click', () => show(musicRoot(section)));
+    /* In a genre, Back goes up to the main music folder; in the main folder, it goes home. */
+    back.setAttribute('aria-label', 'Back to ' + (isRoot ? SITE.home.label : section.label));
+    back.addEventListener('click', () => show(isRoot ? 0 : musicRoot(section)));
     addr.append(make('span', 'xlabel', 'Address'));
     const path = make('span', 'xpath'); path.innerHTML = folderIcon.replace(/width="48" height="48"/, 'width="16" height="16"');
     path.append(section.label + (isRoot ? '' : ' \\ ' + item.title)); addr.append(path);
