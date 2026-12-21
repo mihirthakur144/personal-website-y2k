@@ -27,15 +27,16 @@
     enlarged = null; $('shade').hidden = true;
   }
 
-  function picture(src, i, total, item) {
+  function picture(pic, i, total, item) {
+    const src = typeof pic === 'string' ? pic : pic.src, caption = typeof pic === 'string' ? '' : pic.caption || '';
     const isVideo = /\.(mp4|webm|mov)$/i.test(src), label = (isVideo ? 'video ' : 'picture ') + (i + 1);
     const shot = make('div', 'shot'), bar = make('div', 'bar vbar'), zoom = make('button', 'zoom');
-    bar.append(make('span', '', (i + 1) + ' of ' + total), make('small', '', 'Click to close'));
+    bar.append(make('span', '', caption || (i + 1) + ' of ' + total), make('small', '', 'Click to close'));
     bar.addEventListener('click', shrink);
     zoom.type = 'button'; zoom.setAttribute('aria-label', 'Enlarge ' + label);
     const slot = make(isVideo ? 'video' : src ? 'img' : 'span', 'slot', src ? undefined : 'Image ' + (i + 1));
     if (isVideo) { slot.src = src + '#t=0.1'; slot.muted = true; slot.playsInline = true; slot.preload = 'metadata'; }
-    else if (src) { slot.src = src; slot.alt = item.title + ', picture ' + (i + 1); }
+    else if (src) { slot.src = src; slot.alt = caption || item.title + ', picture ' + (i + 1); }
     else slot.style.background = tints[i % tints.length];
     zoom.append(slot);
     if (isVideo) {
@@ -90,9 +91,21 @@
     heading.append(mark, make('h1', '', item.title));
     /* Pictures sit between the paragraphs: paragraph 1, picture 1, paragraph 2, picture 2, and any left over at the end. */
     article.append(heading, ...(item.role ? [make('p', 'role', item.role)] : []));
-    const real = item.images.filter((src) => src !== null);
+    /* Each entry: null for none, one picture, or a list of pictures shown side by side.
+       A picture is a path, or { src, caption } for an italic caption underneath. */
+    const groups = item.images.map((e) => (e === null ? null : Array.isArray(e) ? e : [e]));
+    const total = groups.reduce((sum, g) => sum + (g ? g.length : 0), 0);
     let n = 0;
-    const shots = item.images.map((src) => (src === null ? null : picture(src, n++, real.length, item)));
+    const shots = groups.map((g) => {
+      if (!g) return null;
+      const row = make('div', 'shotrow');
+      g.forEach((pic) => {
+        const shot = picture(pic, n++, total, item), cap = typeof pic === 'string' ? '' : pic.caption;
+        if (cap) shot.append(make('p', 'caption', cap));
+        row.append(shot);
+      });
+      return row;
+    });
     item.text.forEach((t, i) => { article.append(paragraph(t)); if (shots[i]) article.append(shots[i]); });
     article.append(...shots.slice(item.text.length).filter(Boolean));
     if (item.link || item.linkText) {

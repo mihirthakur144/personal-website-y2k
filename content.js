@@ -2,6 +2,7 @@
   Everything you need to fill in is in this file.
 
   - Put pictures in the "images" folder and list them, for example "images/app-1.jpg".
+  - A picture can be { src: "images/x.jpg", caption: "Words" } for a caption, and [a, b] puts pictures side by side.
   - Picture 1 goes after paragraph 1, picture 2 after paragraph 2, and so on. Write null for no picture
     after that paragraph. Pictures past the last paragraph go at the end.
   - Videos work too: put an .mp4 in "images" and list it the same way.
@@ -56,7 +57,11 @@ const SITE = {
           link: "https://aapkamohalla.com",
           linkText: "Visit Aapka Mohalla",
           moreLinks: [["Instagram", "https://www.instagram.com/aapka.mohalla/"]],
-          images: [null, null, "images/civic-picnic.jpg"]
+          images: [
+            [{ src: "images/ward-map.jpg", caption: "Ward map for a Mumbai ward" }, { src: "images/ward-budget.jpg", caption: "Ward budget breakdown" }],
+            null,
+            { src: "images/civic-picnic.jpg", caption: "Civic picnic, December 2026" }
+          ]
         },
         {
           group: "Independent consultant",
