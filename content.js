@@ -23,7 +23,7 @@ const SITE = {
   cv: "files/Mihir_Thakur_CV.pdf",
 
   // "tea" sits reading with tea and music. "walking" is the first avatar, who wanders around.
-  avatar: "tea",
+  avatar: "walking",
 
   // Music player above the avatar, off for now. To turn it on, use
   // { title: "Song", artist: "Artist", youtube: "https://www.youtube.com/watch?v=..." }
